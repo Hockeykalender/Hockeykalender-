@@ -9,7 +9,13 @@ Eigene Stickhandling-Trainings-App fürs iPhone. Die Kamera filmt den Boden, die
    Beim Ziehen zeigt eine Lupe die Ecke vergrößert. Die Position wird gespeichert.
 3. **Puck:** Farbe wählen oder „Antippen“ und im Bild auf den Puck tippen (Farbe wird eingelernt).
    „Erkennung zeigen“ färbt alle erkannten Pixel pink, damit man die Empfindlichkeit einstellen kann.
-4. **Spielfeld von oben:** Die entzerrte Puck-Position. Der „Zieltest“ ist ein erstes Spiel: rote Ziele anfahren, 30 Sekunden.
+4. **Spiele:**
+   - **Strecke:** Der Puck wird über eine kurvige Eisbahn geführt, die immer schneller läuft.
+     Goldmünzen = +1 Punkt. Ein Eishockeyspieler taucht auf und läuft auf den Puck zu – ausweichen!
+     Erwischt man ihn, löst er sich auf und es gibt −1 Punkt. Pylonen und das Verlassen der Strecke
+     (länger als ~1 s) kosten ein Leben, nach 3 Leben ist Schluss. Wird kein Puck erkannt, pausiert das Spiel.
+     Im Demo-Modus steuert der Finger den Puck.
+   - **Zieltest:** Rote Ziele anfahren, 30 Sekunden.
 
 ## Technik
 - Eine einzige Datei `index.html`, ohne Abhängigkeiten. Läuft in Safari und lässt sich über „Teilen → Zum Home-Bildschirm“ wie eine App ablegen.
