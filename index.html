@@ -148,6 +148,8 @@ button.bell svg{width:15px;height:15px}
 .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:2px}
 .share{font:inherit;font-size:13px;font-weight:600;color:var(--blue);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:34px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
 .share svg{width:15px;height:15px}
+.route{font:inherit;font-size:13px;font-weight:600;color:var(--blue);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:34px;display:inline-flex;gap:6px;align-items:center;text-decoration:none}
+.route svg{width:15px;height:15px}
 .gp{font-size:12px;color:#1a7f37;display:inline-flex;gap:4px;align-items:center}
 .gp svg{width:13px;height:13px}
 .card:target{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
@@ -248,7 +250,7 @@ h2::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:6px;
   </details>
 </div></footer>
 
-<script src="daten.js?v=202611301531"></script>
+<script src="daten.js?v=202611302340"></script>
 <script>
 const LANDNAME={DE:"Deutschland",AT:"Österreich",CH:"Schweiz",CZ:"Tschechien"};
 const AK=[["U9",2018,2019],["U11",2016,2017],["U13",2014,2015],["U15",2012,2013],["U17",2010,2011],["U20",2007,2009]];
@@ -299,11 +301,24 @@ function calEv(e){
 
 function gpDate(e){if(typeof GEPRUEFT==="undefined"||!e.url)return "";var h=uHost(e.url).replace(/^www\./,"");for(var k in GEPRUEFT){if(h===k.replace(/^www\./,""))return GEPRUEFT[k];}return "";}
 function gpLine(e){var d=gpDate(e);if(!d)return "";var t=d===new Date().toISOString().slice(0,10)?"heute":fmt(d);return '<span class="gp">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>'+'Vom Hockeykalender geprüft: '+t+'</span>';}
+/* Route: öffnet Google Maps erst beim Antippen; die Seite lädt nichts von Google */
+var LANDVOLL={DE:"Deutschland",AT:"Österreich",CH:"Schweiz",CZ:"Tschechien"};
+function routeZiel(e){
+  var ok=function(x){return x&&x!==NA&&!/nicht angegeben|nicht eindeutig|off-ice|online/i.test(x);};
+  var o2=ok(e.ort)?e.ort.replace(/\s*\([^)]*\)/g,"").replace(/^vermutlich\s+/i,""):"",ort=o2.split(/;/)[0].trim();
+  if(!ort||/ und | oder | \/ |verschiedene|wechselnd/i.test(o2)||(o2.match(/,/g)||[]).length>2)return "";
+  var h=ok(e.halle)&&!/ oder |\+/.test(e.halle)?e.halle.replace(/^vermutlich\s+/i,"").replace(/\s*\([^)]*\)/g,"").split(/[;\/]/)[0].trim():"";
+  var z=h?(h.indexOf(ort)<0?h+", "+ort:h):ort;
+  var l=LANDVOLL[e.land];return l?z+", "+l:z;
+}
+function routeBtn(e){var z=routeZiel(e);if(!z)return "";
+  return '<a class="route" href="https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(z)+'" target="_blank" rel="noopener" data-route="1">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>'+'Route</a>';}
 function shareBtn(e){return e.id?'<button type="button" class="share" data-share="'+esc(e.id)+'">'+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>'+'Teilen</button>':"";}
 function findE(id){for(var i=0;i<DATA.length;i++)if(DATA[i].id===id)return DATA[i];return null;}
 function icsFor(e){var c=calEv(e),d=function(x){return x.replace(/-/g,"");},z=function(x){return x.replace(/\\/g,"\\\\").replace(/;/g,"\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");};
   return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Hockeykalender//DE","BEGIN:VEVENT","UID:"+e.id+"@hockeykalender","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART;VALUE=DATE:"+d(c.von),"DTEND;VALUE=DATE:"+d(c.end),"SUMMARY:"+z(c.titel),"LOCATION:"+z(c.ort),"DESCRIPTION:"+z(c.text),"END:VEVENT","END:VCALENDAR"].join("\r\n");}
 document.addEventListener("click",function(ev){
+  if(ev.target.closest("[data-route]")){if(window.umami)umami.track("Route");return;}
   var b=ev.target.closest("[data-share]");
   if(b){var e=findE(b.dataset.share);if(!e)return;var url=location.href.split("#")[0]+"#t-"+e.id,txt=e.titel+" – "+fmt(e.von)+(e.von!==e.bis?" bis "+fmt(e.bis):"")+", "+e.ort;
     if(navigator.share){navigator.share({title:e.titel,text:txt,url:url}).catch(function(){});}
@@ -361,7 +376,7 @@ function cardTermin(e){
     "<dt>Ort</dt>"+val(ort)+tryRows(e)+"<dt>Jahrgänge</dt>"+val(e.jgText)+"<dt>Preis</dt>"+val(e.preis)+"<dt>Plätze</dt>"+val(e.plaetze)+
     "<dt>Anmeldeschluss</dt>"+val(/^\d{4}-\d\d-\d\d$/.test(e.schluss)?fmt(e.schluss):e.schluss)+
     "<dt>Eis pro Tag</dt>"+val(e.eis)+"<dt>Trocken pro Tag</dt>"+val(e.trocken)+"</dl>"+
-    (e.notiz?'<div class="notiz">'+esc(e.notiz)+"</div>":"")+link(e.url,"Details und Anmeldung")+calLinks(e)+'<div class="acts">'+shareBtn(e)+gpLine(e)+"</div></article>";
+    (e.notiz?'<div class="notiz">'+esc(e.notiz)+"</div>":"")+link(e.url,"Details und Anmeldung")+calLinks(e)+'<div class="acts">'+shareBtn(e)+routeBtn(e)+gpLine(e)+"</div></article>";
 }
 /* Tryouts: Auswahltrainings für ein bestimmtes Team oder Programm (keine Verbandssichtungen nur auf Einladung) */
 function typChip(e){return e.kat==="O"?'<span class="chip tryout">Tryout</span>':'<span class="chip">'+esc(e.typ)+"</span>";}
@@ -374,7 +389,7 @@ function cardLauf(e){
   return '<article class="card'+wcls(e)+'"><div class="hrow"><div class="ctitle"><h3>'+esc(e.titel)+'</h3><div class="who">'+esc(e.anbieterVoll||e.anbieter)+"</div></div>"+bell(e)+"</div>"+
     '<div class="chips"><span class="chip land">'+flagge(e.land)+esc(LANDNAME[e.land]||e.land)+'</span>'+typChip(e)+laufChip(e)+posChip(e)+einzelChip(e)+ak.map(function(a){return '<span class="chip ak">'+a+"</span>";}).join("")+"</div><dl>"+
     "<dt>Ort</dt>"+val(e.ort)+tryRows(e)+"<dt>Jahrgänge</dt>"+val(e.jgText)+"<dt>Preis</dt>"+val(e.preis)+"<dt>Eis pro Tag</dt>"+val(e.eis)+"<dt>Trocken pro Tag</dt>"+val(e.trocken)+"</dl>"+
-    (e.notiz?'<div class="notiz">'+esc(e.notiz)+"</div>":"")+link(e.url)+"</article>";
+    (e.notiz?'<div class="notiz">'+esc(e.notiz)+"</div>":"")+link(e.url)+(routeBtn(e)?'<div class="acts">'+routeBtn(e)+"</div>":"")+"</article>";
 }
 function cardOhne(e){
   return '<article class="card'+wcls(e)+'"><div class="hrow"><div class="ctitle"><h3>'+esc(e.titel)+'</h3><div class="who">'+flagge(e.land)+esc(LANDNAME[e.land])+(e.ort&&e.ort!==NA?" · "+esc(e.ort):"")+"</div></div>"+bell(e)+"</div>"+(e.kat==="L"||e.kat==="O"?'<div class="chips">'+laufChip(e)+(e.kat==="O"?'<span class="chip tryout">Tryout</span>':"")+"</div>":"")+
