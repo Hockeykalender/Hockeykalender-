@@ -51,6 +51,11 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .filters select,.filters input[type=search],.filters input[type=date]{font:inherit;font-size:14px;text-transform:none;letter-spacing:0;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 8px;width:100%;min-width:0}
 .filters .search{grid-column:span 2}
 .filters label[for=fAnb]{grid-column:span 2}
+.filters label[for=fReg]{grid-column:span 2}
+.tg input#fVon{font:inherit;font-size:14px;padding:8px 12px;border:1.5px solid var(--line);border-radius:999px;min-height:38px;width:190px;max-width:100%;background:var(--surface);color:var(--ink)}
+.tb svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+#geoMsg{font-size:12.5px;color:var(--muted)}
+.chip.dist{background:#eef4fb;color:var(--blue);border-color:#cfe0f3;text-transform:none}
 .tg{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .tg .tl{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;min-width:92px}
 .tb{font:inherit;font-size:14px;font-weight:600;line-height:1;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;min-height:38px}
@@ -199,6 +204,8 @@ h2::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:6px;
 <div class="filters"><div class="fmini"><button type="button" class="ftog" id="fTog" aria-expanded="false" aria-label="Filter aufklappen">Filter ▾</button><div class="fchips" id="fChips"></div><input id="fQmini" type="search" placeholder="Suche …" aria-label="Suche" autocomplete="off"><span class="fcnt" id="fCnt"></span></div><div class="wrap">
   <div class="tg" role="group" aria-label="Altersklasse"><span class="tl">Altersklasse</span><div id="gAk" style="display:contents"></div></div>
   <div class="tg" role="group" aria-label="Land"><span class="tl">Land</span><button type="button" class="tb" data-land="" aria-pressed="true">Alle</button><button type="button" class="tb" data-land="DE" aria-pressed="false">Deutschland</button><button type="button" class="tb" data-land="AT" aria-pressed="false">Österreich</button><button type="button" class="tb" data-land="CH" aria-pressed="false">Schweiz</button><button type="button" class="tb" data-land="CZ" aria-pressed="false">Tschechien</button></div>
+  <div class="tg" role="group" aria-label="Umkreis"><span class="tl">Umkreis</span><button type="button" class="tb" id="fGps" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>Mein Standort</button><input id="fVon" type="search" list="orteListe" placeholder="oder Ort eingeben …" aria-label="Ort für Umkreissuche" autocomplete="off"><datalist id="orteListe"></datalist><button type="button" class="tb" data-km="" aria-pressed="true">Alle</button><button type="button" class="tb" data-km="50" aria-pressed="false">50 km</button><button type="button" class="tb" data-km="100" aria-pressed="false">100 km</button><button type="button" class="tb" data-km="200" aria-pressed="false">200 km</button><span id="geoMsg" role="status"></span></div>
+  <label for="fReg">Bundesland / Kanton / Region<select id="fReg"><option value="">Alle</option></select></label>
   <div class="tg" role="group" aria-label="Angebot"><span class="tl">Angebot</span><button type="button" class="tb" data-kat="" aria-pressed="true">Alle</button><button type="button" class="tb" data-kat="C" aria-pressed="false">Camps</button><button type="button" class="tb" data-kat="O" aria-pressed="false">Tryouts</button><button type="button" class="tb" data-kat="F" aria-pressed="false">Freies Training</button><button type="button" class="tb" data-kat="L" aria-pressed="false">Laufschule</button><button type="button" class="tb" data-kat="T" aria-pressed="false">Turniere</button></div>
   <div class="tg" role="group" aria-label="Position"><span class="tl">Position</span><button type="button" class="tb" data-pos="" aria-pressed="true">Alle</button><button type="button" class="tb" data-pos="F" aria-pressed="false">Feldspieler</button><button type="button" class="tb" data-pos="G" aria-pressed="false">Goalies</button></div>
   <label for="fAnb">Anbieter<select id="fAnb"><option value="">Alle</option></select></label>
@@ -243,6 +250,8 @@ h2::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:6px;
     <p><strong>Bereitstellung der Seite (Hosting)</strong><br>Diese Seite wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc. (USA). Beim Aufruf verarbeitet GitHub technisch notwendige Zugriffsdaten, insbesondere die IP-Adresse, Datum und Uhrzeit des Abrufs sowie Angaben zu Browser und Gerät. Die IP-Adresse wird laut GitHub aus Sicherheitsgründen gespeichert. Der Betreiber dieses Kalenders hat auf diese Daten keinen Zugriff. Eine Verarbeitung außerhalb der EU, insbesondere in den USA, ist möglich. Rechtsgrundlage ist das berechtigte Interesse an einer sicheren und zuverlässigen Bereitstellung des Angebots (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO). Einzelheiten stehen in der Datenschutzerklärung von GitHub: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement</a>.</p>
     <p><strong>Besucherstatistik (Umami)</strong><br>Um zu erfahren, wie viele Besucher den Kalender nutzen und welche Links zu Anbietern angeklickt werden, nutzt diese Seite Umami Cloud, einen Dienst der Umami Software, Inc. (USA). Umami setzt keine Cookies und speichert nichts auf deinem Gerät. Erfasst werden die aufgerufene Seite, die Herkunftsseite, Browser, Betriebssystem, Gerätetyp und Land sowie Klicks auf Links zu Anbietern (nur die Adresse der Anbieterseite). Die IP-Adresse wird nicht gespeichert, sondern nur in anonymisierter Form verarbeitet, sodass kein Rückschluss auf einzelne Personen möglich ist. Die Daten werden in der EU gespeichert; ein Zugriff von Dienstleistern außerhalb der EU ist nicht ausgeschlossen. Sendet dein Browser das Signal „Do Not Track“, wirst du nicht gezählt. Die Statistikdaten werden nach 6 Monaten gelöscht. Rechtsgrundlage ist das berechtigte Interesse an einer datensparsamen Reichweitenmessung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO).</p>
     <p><strong>Speicherung auf deinem Gerät</strong><br>Wenn du Termine mit der Glocke „Beobachten“ markierst, wird diese Merkliste nur im lokalen Speicher deines Browsers abgelegt. Sie wird nicht an den Betreiber oder Dritte übertragen. Du kannst sie jederzeit entfernen, indem du die Markierungen aufhebst oder die Website-Daten in deinem Browser löschst.</p>
+    <p><strong>Umkreissuche und Standort</strong><br>Für die Umkreissuche kannst du einen Ort eingeben oder „Mein Standort“ antippen. Deinen Standort fragt der Browser nur nach deiner ausdrücklichen Freigabe ab. Er wird nur auf deinem Gerät verwendet, um Entfernungen (Luftlinie) zu berechnen, und nicht an den Betreiber oder Dritte übertragen. Der gewählte Ort bzw. der auf etwa einen Kilometer gerundete Standort wird im lokalen Speicher deines Browsers abgelegt, damit die Auswahl beim nächsten Besuch erhalten bleibt. „Filter zurücksetzen“ oder das Löschen der Website-Daten in deinem Browser entfernt ihn. Die Ortsdaten der Veranstaltungsorte liegen auf dieser Website selbst; es wird kein Kartendienst geladen.</p>
+    <p><strong>Route (Google Maps)</strong><br>Der Knopf „Route“ ist ein normaler Link zu Google Maps (Google Ireland Limited / Google LLC, USA). Google Maps wird nicht in die Seite eingebunden. Erst wenn du den Knopf antippst, öffnet sich Google Maps und erhält die Zieladresse sowie die üblichen Zugriffsdaten (z.&nbsp;B. IP-Adresse). Dafür gelten die Datenschutzbestimmungen von Google.</p>
         <p><strong>Links zu anderen Websites</strong><br>Der Kalender verlinkt auf die Seiten der Veranstalter. Erst wenn du einen solchen Link anklickst, werden Daten an den jeweiligen Anbieter übertragen. Für die Datenverarbeitung dort ist der jeweilige Anbieter verantwortlich.</p>
     <p><strong>Kontakt per E-Mail</strong><br>Wenn du eine E-Mail schreibst, werden deine Angaben (E-Mail-Adresse, Name und Inhalt der Nachricht) nur zur Bearbeitung deines Anliegens verwendet und anschließend gelöscht, sofern keine gesetzlichen Aufbewahrungspflichten bestehen. Das Postfach wird bei Proton Mail (Proton AG, Schweiz) geführt. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO.</p>
     <p><strong>Deine Rechte</strong><br>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch gegen die Verarbeitung (Art.&nbsp;15 bis 21 DSGVO). Dazu genügt eine E-Mail an die oben genannte Adresse. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Zuständig für den Betreiber ist der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg.</p>
@@ -250,7 +259,8 @@ h2::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:6px;
   </details>
 </div></footer>
 
-<script src="daten.js?v=202611302340"></script>
+<script src="orte.js?v=202611302347"></script>
+<script src="daten.js?v=202611302347"></script>
 <script>
 const LANDNAME={DE:"Deutschland",AT:"Österreich",CH:"Schweiz",CZ:"Tschechien"};
 const AK=[["U9",2018,2019],["U11",2016,2017],["U13",2014,2015],["U15",2012,2013],["U17",2010,2011],["U20",2007,2009]];
@@ -344,7 +354,16 @@ function link(u,t){return u?'<a class="go" href="'+esc(u)+'" target="_blank" rel
   Object.keys(anb).sort(function(a,b){return a.localeCompare(b,"de");}).forEach(function(a){var o=document.createElement("option");o.value=a;o.textContent=a;$("fAnb").appendChild(o);});
 })();
 
+/* Umkreis und Region: Koordinaten kommen aus orte.js (eigene Datei, nichts von außen). Entfernung = Luftlinie. Der Standort bleibt auf dem Gerät. */
+var GEO=null;
+function geoOf(e){return (typeof ORTE!=="undefined"&&ORTE[e.land+"|"+e.ort])||null;}
+function kmZu(a,b,c,d){var r=Math.PI/180,x=Math.sin((c-a)*r/2),y=Math.sin((d-b)*r/2),h=x*x+Math.cos(a*r)*Math.cos(c*r)*y*y;return 12742*Math.asin(Math.sqrt(h));}
+function distOf(e){if(!GEO)return null;var g=geoOf(e),m=null;if(!g)return null;g.forEach(function(p){if(p[0]==null)return;var k=kmZu(GEO.lat,GEO.lon,p[0],p[1]);if(m===null||k<m)m=k;});return m;}
+function regOf(e){var g=geoOf(e);return g?g.map(function(p){return p[2];}):[];}
+function distChip(e){var d=distOf(e);return d===null?"":'<span class="chip dist">ca. '+(d<10?"< 10":Math.round(d/5)*5)+' km</span>';}
+function geoMatch(e,f){if(f.reg&&regOf(e).indexOf(f.reg)<0)return false;if(f.km&&GEO){var d=distOf(e);if(d===null||d>f.km)return false;}return true;}
 function matches(e,f,withDates){
+  if(!geoMatch(e,f))return false;
   if(f.watch&&!WATCH[wkey(e)])return false;
   if(withDates&&f.mon.length&&!f.mon.some(function(k){return e.von.slice(0,7)<=k&&e.bis.slice(0,7)>=k;}))return false;
   if(f.land.length&&f.land.indexOf(e.land)<0)return false;
@@ -368,7 +387,7 @@ function flagge(l){var r={DE:'<rect width="15" height="3.34" fill="#000"/><rect 
 function cardTermin(e){
   var st=status(e.plaetze),ak=akOf(e),same=e.von===e.bis;
   var date=same?fmtShort(e.von)+"<small>"+e.von.slice(0,4)+"</small>":fmtShort(e.von)+"<small>bis "+fmtShort(e.bis)+"</small>";
-  var chips='<span class="chip land">'+flagge(e.land)+esc(LANDNAME[e.land]||e.land)+'</span>'+typChip(e)+laufChip(e)+posChip(e)+einzelChip(e)+ak.map(function(a){return '<span class="chip ak">'+a+"</span>";}).join("");
+  var chips='<span class="chip land">'+flagge(e.land)+esc(LANDNAME[e.land]||e.land)+'</span>'+distChip(e)+typChip(e)+laufChip(e)+posChip(e)+einzelChip(e)+ak.map(function(a){return '<span class="chip ak">'+a+"</span>";}).join("");
   var unsure=/deutung|vermutlich/i.test(e.plaetze||"");if(st==="full")chips+='<span class="chip full">'+(unsure?"Vermutlich ausgebucht":"Ausgebucht")+'</span>';else if(st==="wait")chips+='<span class="chip wait">Warteliste</span>';else if(soon(e))chips+='<span class="chip soon">Anmeldung noch nicht offen</span>';
   var ort=e.ort+(e.halle&&e.halle!==NA?", "+e.halle:"");
   return '<article id="t-'+esc(e.id)+'" class="card'+(st==="full"?" full":"")+wcls(e)+'"><div class="chead"><div class="date">'+date+'</div><div class="ctitle"><h3>'+esc(e.titel)+'</h3><div class="who">'+esc(e.anbieter)+"</div></div>"+bell(e)+"</div>"+
@@ -387,7 +406,7 @@ function posChip(e){return (e.pos==="G"&&e.typ==="Goalie")?"":e.pos==="G"?'<span
 function cardLauf(e){
   var ak=akOf(e);
   return '<article class="card'+wcls(e)+'"><div class="hrow"><div class="ctitle"><h3>'+esc(e.titel)+'</h3><div class="who">'+esc(e.anbieterVoll||e.anbieter)+"</div></div>"+bell(e)+"</div>"+
-    '<div class="chips"><span class="chip land">'+flagge(e.land)+esc(LANDNAME[e.land]||e.land)+'</span>'+typChip(e)+laufChip(e)+posChip(e)+einzelChip(e)+ak.map(function(a){return '<span class="chip ak">'+a+"</span>";}).join("")+"</div><dl>"+
+    '<div class="chips"><span class="chip land">'+flagge(e.land)+esc(LANDNAME[e.land]||e.land)+'</span>'+distChip(e)+typChip(e)+laufChip(e)+posChip(e)+einzelChip(e)+ak.map(function(a){return '<span class="chip ak">'+a+"</span>";}).join("")+"</div><dl>"+
     "<dt>Ort</dt>"+val(e.ort)+tryRows(e)+"<dt>Jahrgänge</dt>"+val(e.jgText)+"<dt>Preis</dt>"+val(e.preis)+"<dt>Eis pro Tag</dt>"+val(e.eis)+"<dt>Trocken pro Tag</dt>"+val(e.trocken)+"</dl>"+
     (e.notiz?'<div class="notiz">'+esc(e.notiz)+"</div>":"")+link(e.url)+(routeBtn(e)?'<div class="acts">'+routeBtn(e)+"</div>":"")+"</article>";
 }
@@ -396,12 +415,12 @@ function cardOhne(e){
     (e.notiz?'<div class="notiz" style="border:0;padding:0">'+esc(e.notiz)+"</div>":"")+link(e.url)+"</article>";
 }
 
-var SEL={ak:[],pos:"",kat:"",land:[],mon:[]};
+var SEL={ak:[],pos:"",kat:"",land:[],mon:[],km:0};
 (function(){var MN=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"],t=todayISO(),y=+t.slice(0,4),m=+t.slice(5,7),last=t.slice(0,7);DATA.forEach(function(e){if(e.bis&&e.bis.slice(0,7)>last)last=e.bis.slice(0,7);});
 var h='<button type="button" class="tb" data-mon="" aria-pressed="true">Alle</button>';for(var i=0;i<12;i++){var k=y+"-"+(m<10?"0":"")+m;if(k>last)break;h+='<button type="button" class="tb" data-mon="'+k+'" aria-pressed="false" aria-label="'+MN[m-1]+' '+y+'">'+MN[m-1]+(m===1&&i>0?" "+String(y).slice(2):"")+'</button>';m++;if(m>12){m=1;y++;}}
 $("gMon").innerHTML=h;})();
-function syncBtns(){document.querySelectorAll("[data-mon]").forEach(function(b){var v=b.dataset.mon;b.setAttribute("aria-pressed",String(v?SEL.mon.indexOf(v)>=0:SEL.mon.length===0));});document.querySelectorAll("[data-ak]").forEach(function(b){var v=b.dataset.ak;b.setAttribute("aria-pressed",String(v?SEL.ak.indexOf(v)>=0:SEL.ak.length===0));});document.querySelectorAll("[data-pos]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.pos===SEL.pos));});document.querySelectorAll("[data-kat]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.kat===SEL.kat));});document.querySelectorAll("[data-land]").forEach(function(b){var v=b.dataset.land;b.setAttribute("aria-pressed",String(v?SEL.land.indexOf(v)>=0:SEL.land.length===0));});}
-function getF(){return {ak:SEL.ak.slice(),pos:SEL.pos,kat:SEL.kat,land:SEL.land.slice(),anb:$("fAnb").value,q:fold($("fQ").value.trim()),full:$("fFull").checked,noJg:$("fNoJg").checked,watch:WATCH_ON&&$("fWatch").checked,mon:SEL.mon.slice()};}
+function syncBtns(){document.querySelectorAll("[data-km]").forEach(function(b){b.setAttribute("aria-pressed",String((+b.dataset.km||0)===SEL.km));});$("fGps").setAttribute("aria-pressed",String(!!(GEO&&GEO.gps)));document.querySelectorAll("[data-mon]").forEach(function(b){var v=b.dataset.mon;b.setAttribute("aria-pressed",String(v?SEL.mon.indexOf(v)>=0:SEL.mon.length===0));});document.querySelectorAll("[data-ak]").forEach(function(b){var v=b.dataset.ak;b.setAttribute("aria-pressed",String(v?SEL.ak.indexOf(v)>=0:SEL.ak.length===0));});document.querySelectorAll("[data-pos]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.pos===SEL.pos));});document.querySelectorAll("[data-kat]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.kat===SEL.kat));});document.querySelectorAll("[data-land]").forEach(function(b){var v=b.dataset.land;b.setAttribute("aria-pressed",String(v?SEL.land.indexOf(v)>=0:SEL.land.length===0));});}
+function getF(){return {ak:SEL.ak.slice(),pos:SEL.pos,kat:SEL.kat,land:SEL.land.slice(),anb:$("fAnb").value,q:fold($("fQ").value.trim()),full:$("fFull").checked,noJg:$("fNoJg").checked,watch:WATCH_ON&&$("fWatch").checked,mon:SEL.mon.slice(),reg:$("fReg").value,km:SEL.km};}
 /* Zeitraum: vertauschte Eingaben werden gedreht; gefiltert wird nur der Abschnitt „Termine“ */
 
 /* Termine seitenweise: render() setzt die Anzeige auf die ersten PAGE Termine zurück, draw() zeichnet ohne Zurücksetzen */
@@ -416,7 +435,7 @@ function draw(){
   var rest=list.length-LIMIT;
   if(rest>0)html+='<div class="more"><button type="button" data-more="'+PAGE+'">Weitere '+Math.min(PAGE,rest)+' anzeigen</button>'+(rest>PAGE?'<button type="button" class="all" data-more="all">Alle '+list.length+' anzeigen</button>':"")+"<span>"+Math.min(LIMIT,list.length)+" von "+list.length+" Terminen</span></div>";
   $("tl").innerHTML=html||'<div class="empty">Keine Termine für diese Auswahl. Filter lockern oder zurücksetzen.</div>';
-  var ll=LAUFEND.filter(function(e){return matches(e,f,false);});
+  var ll=LAUFEND.filter(function(e){return matches(e,f,false);});if(GEO)ll=ll.map(function(e,i){var d=distOf(e);return [d===null?1e9:d,i,e];}).sort(function(a,b){return a[0]-b[0]||a[1]-b[1];}).map(function(x){return x[2];});
   var LT={"":["Laufend buchbare Angebote","Regelmäßige Trainings, Hockeyschulen, Privatstunden und Tryouts ohne festen Einzeltermin.","Keine laufend buchbaren Angebote für diese Auswahl."],
     C:["Laufend buchbare Camps","Camps ohne festen Einzeltermin.","Keine laufend buchbaren Camps für diese Auswahl."],
     O:["Tryouts – Bewerbung jederzeit","Diese Vereine nehmen das ganze Jahr Bewerbungen an. Den Termin für das Tryout vereinbarst du direkt mit dem Verein.","Keine Tryouts mit Bewerbung jederzeit für diese Auswahl."],
@@ -426,7 +445,7 @@ function draw(){
   if(!LT)LT=["Laufend buchbare Angebote","Ohne festen Einzeltermin.","Keine laufend buchbaren Angebote für diese Auswahl."];
   $("hLL").textContent=LT[0];$("pLL").textContent=LT[1];
   $("ll").innerHTML=ll.map(cardLauf).join("")||'<div class="empty">'+LT[2]+'</div>';
-  var ol=OHNE.filter(function(e){return (!f.watch||WATCH[wkey(e)])&&(!f.kat||(f.kat==="T"?e.kat!=="L"&&/turnier|cup|turnaj/i.test(e.titel+" "+e.notiz):f.kat==="L"?e.kat==="L":f.kat==="O"?e.kat==="O":e.kat!=="L"&&e.kat!=="O"))&&(!f.land.length||f.land.indexOf(e.land)>=0)&&(!f.pos||e.pos===f.pos||e.pos==="B")&&(!f.anb||e.anbieter===f.anb)&&(!f.q||f.q.split(/\s+/).every(function(w){return fold(e.titel+" "+e.anbieter+" "+e.ort+" "+e.notiz).indexOf(w)>=0;}));});
+  var ol=OHNE.filter(function(e){return geoMatch(e,f)&&(!f.watch||WATCH[wkey(e)])&&(!f.kat||(f.kat==="T"?e.kat!=="L"&&/turnier|cup|turnaj/i.test(e.titel+" "+e.notiz):f.kat==="L"?e.kat==="L":f.kat==="O"?e.kat==="O":e.kat!=="L"&&e.kat!=="O"))&&(!f.land.length||f.land.indexOf(e.land)>=0)&&(!f.pos||e.pos===f.pos||e.pos==="B")&&(!f.anb||e.anbieter===f.anb)&&(!f.q||f.q.split(/\s+/).every(function(w){return fold(e.titel+" "+e.anbieter+" "+e.ort+" "+e.notiz).indexOf(w)>=0;}));});
   $("ol").innerHTML=ol.map(cardOhne).join("")||'<div class="empty">Keine Einträge für diese Auswahl.</div>';
   $("count").textContent=list.length+" Termine · "+ll.length+" laufend";
   $("nLL").textContent="("+ll.length+")";$("nOL").textContent="("+ol.length+")";
@@ -440,9 +459,33 @@ function draw(){
   document.querySelectorAll("[data-land]").forEach(function(b){b.addEventListener("click",function(){var v=b.dataset.land;if(!v)SEL.land=[];else{var i=SEL.land.indexOf(v);if(i>=0)SEL.land.splice(i,1);else SEL.land.push(v);}syncBtns();render();});});
   document.querySelectorAll("[data-kat]").forEach(function(b){b.addEventListener("click",function(){SEL.kat=b.dataset.kat;syncBtns();render();});});
   document.querySelectorAll("[data-mon]").forEach(function(b){b.addEventListener("click",function(){var v=b.dataset.mon;if(!v)SEL.mon=[];else{var i=SEL.mon.indexOf(v);if(i>=0)SEL.mon.splice(i,1);else SEL.mon.push(v);}syncBtns();render();});});
+  /* Umkreis + Region: Auswahl aufbauen */
+  (function(){
+    var LN={DE:"Deutschland",AT:"Österreich",CH:"Schweiz",CZ:"Tschechien"},regs={},orte={};
+    DATA.concat(LAUFEND,OHNE).forEach(function(e){var g=geoOf(e);if(!g)return;g.forEach(function(p){if(p[2])(regs[e.land]=regs[e.land]||{})[p[2]]=1;});});
+    if(typeof ORTE!=="undefined")Object.keys(ORTE).forEach(function(k){var g=ORTE[k];if(g.length!==1||g[0][0]==null)return;var n=k.split("|")[1].replace(/\s*\(.*$/,"").split(",")[0].trim();if(n.length<40&&!/ \/ /.test(n))orte[n]=g[0];});
+    $("orteListe").innerHTML=Object.keys(orte).sort(function(a,b){return a.localeCompare(b,"de");}).map(function(n){return '<option value="'+esc(n)+'">';}).join("");
+    window.regBuild=function(){var cur=$("fReg").value,h='<option value="">Alle</option>',ok=false;
+      ["DE","AT","CH","CZ"].forEach(function(l){if(!regs[l]||(SEL.land.length&&SEL.land.indexOf(l)<0))return;h+='<optgroup label="'+LN[l]+'">'+Object.keys(regs[l]).sort(function(a,b){return a.localeCompare(b,"de");}).map(function(r){if(r===cur)ok=true;return '<option value="'+esc(r)+'">'+esc(r)+"</option>";}).join("")+"</optgroup>";});
+      $("fReg").innerHTML=h;$("fReg").value=ok?cur:"";};
+    regBuild();
+    function msg(t){$("geoMsg").textContent=t;}
+    function setGeo(g){GEO=g;try{localStorage.setItem("hk-geo",JSON.stringify(g));}catch(_){}if(g&&!SEL.km)SEL.km=100;syncBtns();render();}
+    $("fReg").addEventListener("change",render);
+    document.querySelectorAll("[data-land]").forEach(function(b){b.addEventListener("click",function(){regBuild();render();});});
+    document.querySelectorAll("[data-km]").forEach(function(b){b.addEventListener("click",function(){SEL.km=+b.dataset.km||0;if(SEL.km&&!GEO)msg("Bitte zuerst „Mein Standort“ antippen oder einen Ort eingeben.");syncBtns();render();});});
+    $("fVon").addEventListener("change",function(){var v=$("fVon").value.trim();if(!v){setGeo(null);msg("");return;}var n=Object.keys(orte).filter(function(k){return fold(k)===fold(v);})[0];
+      if(!n){msg("Ort nicht in der Liste – bitte einen Ort aus der Vorschlagsliste wählen oder „Mein Standort“ nutzen.");return;}
+      msg("Entfernungen ab "+n+" (Luftlinie)");setGeo({lat:orte[n][0],lon:orte[n][1],name:n});});
+    $("fGps").addEventListener("click",function(){if(GEO&&GEO.gps){setGeo(null);msg("");return;}if(!navigator.geolocation){msg("Dein Browser kann den Standort nicht bestimmen. Bitte einen Ort eingeben.");return;}
+      msg("Standort wird bestimmt …");navigator.geolocation.getCurrentPosition(function(p){$("fVon").value="";msg("Entfernungen ab deinem Standort (Luftlinie)");setGeo({lat:Math.round(p.coords.latitude*100)/100,lon:Math.round(p.coords.longitude*100)/100,name:"Mein Standort",gps:true});},
+      function(){msg("Standort nicht freigegeben. Du kannst stattdessen einen Ort eingeben.");},{maximumAge:600000,timeout:15000});});
+    try{var s=JSON.parse(localStorage.getItem("nek-filter")||"null");if(s){if(s.reg){regBuild();$("fReg").value=s.reg;if($("fReg").value!==s.reg)$("fReg").value="";}SEL.km=[50,100,200].indexOf(s.km)>=0?s.km:0;}
+      var g=JSON.parse(localStorage.getItem("hk-geo")||"null");if(g&&typeof g.lat==="number"&&typeof g.lon==="number"){GEO=g;if(!g.gps)$("fVon").value=g.name||"";msg("Entfernungen ab "+(g.gps?"deinem Standort":g.name)+" (Luftlinie)");}}catch(_){}
+  })();
   syncBtns();
   $("fQ").addEventListener("input",render);
-  $("reset").addEventListener("click",function(){["fAnb","fQ"].forEach(function(id){$(id).value="";});SEL.land=[];SEL.ak=[];SEL.pos="";SEL.kat="";SEL.mon=[];syncBtns();$("fFull").checked=false;$("fNoJg").checked=true;$("fWatch").checked=false;render();});
+  $("reset").addEventListener("click",function(){["fAnb","fQ"].forEach(function(id){$(id).value="";});SEL.land=[];SEL.ak=[];SEL.pos="";SEL.kat="";SEL.mon=[];$("fReg").value="";SEL.km=0;GEO=null;try{localStorage.removeItem("hk-geo");}catch(_){}$("fVon").value="";$("geoMsg").textContent="";if(window.regBuild)regBuild();syncBtns();$("fFull").checked=false;$("fNoJg").checked=true;$("fWatch").checked=false;render();});
   var by={};DATA.concat(LAUFEND,OHNE).forEach(function(e){(by[e.land]=by[e.land]||{})[e.anbieter]=1;});
   (function(){var t=todayISO(),C={};
     function add(e,dated){var k=e.land+"|"+e.anbieter;var o=C[k]=C[k]||{land:e.land,name:e.anbieter,n:0,url:"",orte:{}};if(dated)o.n++;if(!o.url&&e.url)o.url=e.url;if(e.ort&&e.ort!==NA&&Object.keys(o.orte).length<3)o.orte[e.ort.split(/[,(]/)[0].trim()]=1;}
@@ -500,7 +543,7 @@ function toggleWatch(k){
 var open=false,openY=0,y0=0,H=0,tog=document.getElementById('fTog'),qm=document.getElementById('fQmini'),q=document.getElementById('fQ');
 function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function chips(){var c=[];F.querySelectorAll('.tg .tb[aria-pressed=true]').forEach(function(b){if(b.dataset.land===''||b.dataset.kat===''||b.dataset.pos===''||/^alle$/i.test(b.textContent.trim()))return;c.push(b.textContent.trim().replace(/\s+/g,' '))});
-var a=document.getElementById('fAnb');if(a&&a.value)c.push(a.value);if(document.getElementById('fFull').checked)c.push('ohne Ausgebuchte');
+var a=document.getElementById('fAnb');if(a&&a.value)c.push(a.value);var rg=document.getElementById('fReg');if(rg&&rg.value)c.push(rg.value);if(document.getElementById('fFull').checked)c.push('ohne Ausgebuchte');
 document.getElementById('fChips').innerHTML=c.length?c.map(function(x){return '<span>'+esc(x)+'</span>'}).join(''):'<span>keine Filter aktiv</span>';
 tog.textContent='Filter'+(c.length?' ('+c.length+')':'')+' ▾';var n=document.getElementById('count');document.getElementById('fCnt').textContent=n?n.textContent:'';if(document.activeElement!==qm)qm.value=q?q.value:'';}
 function measure(){var f=F.classList.contains('fix'),m=F.classList.contains('mini');F.classList.remove('fix','mini');S.style.height='0';y0=F.getBoundingClientRect().top+window.scrollY;H=F.offsetHeight;F.classList.toggle('fix',f);F.classList.toggle('mini',m);if(f)S.style.height=H+'px';}
