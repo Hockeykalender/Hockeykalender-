@@ -72,6 +72,34 @@ button.reset{font:inherit;font-size:13px;background:none;border:1px solid var(--
 main .wrap{padding-block:18px 40px;display:flex;flex-direction:column;gap:36px}
 h2{font-family:var(--f-display);font-weight:700;font-size:26px;margin:0 0 4px;letter-spacing:.01em}
 .h2note{color:var(--muted);margin:0 0 14px;font-size:14px;max-width:70ch}
+.vtog{display:flex;gap:6px;margin:6px 0 4px;flex-wrap:wrap}
+.kal{margin-top:10px}
+.khead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}
+.khead strong{font-size:17px;font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.08em;color:var(--blue)}
+.knav{font:inherit;font-size:20px;line-height:1;width:42px;height:38px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer}
+.kgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.kwd{font-size:11px;font-weight:700;color:var(--muted);text-align:center;padding:2px 0;text-transform:uppercase}
+.kday{font:inherit;min-height:52px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.kday.leer{background:transparent;border-color:transparent;cursor:default}
+.kday.weg{opacity:.45}
+.kday .kn{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.kday .kc{font-size:11px;font-weight:700;background:var(--blue);color:var(--surface);border-radius:999px;padding:1px 7px;min-width:20px;text-align:center}
+.kday.heute{border:2px solid var(--red)}
+.kday[aria-pressed=true]{background:var(--blue-soft);border-color:var(--blue)}
+.ktitel{font-size:15px;font-weight:700;margin:16px 0 8px}
+.knote{font-size:12.5px;color:var(--muted);margin:8px 0}
+.wtag{margin-top:14px}
+.wtag>h3{font-size:14px;font-weight:800;margin:0 0 6px;display:flex;gap:8px;align-items:baseline}
+.wtag>h3 span{font-weight:600;color:var(--muted);font-size:12.5px}
+.wtag.heute>h3{color:var(--red)}
+details.wk{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;background:var(--surface);margin-bottom:6px}
+details.wk.kC{border-left-color:var(--blue)}details.wk.kO{border-left-color:var(--red)}details.wk.kL{border-left-color:var(--ok)}details.wk.kT{border-left-color:var(--warn)}
+details.wk>summary{list-style:none;cursor:pointer;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+details.wk>summary::-webkit-details-marker{display:none}
+details.wk>summary b{font-size:14px}
+details.wk>summary small{font-size:12.5px;color:var(--muted)}
+details.wk>.card{border:0;border-top:1px dashed var(--line);border-radius:0 0 6px 6px}
+.wleer{font-size:13px;color:var(--muted);padding:2px 0 4px}
 .month{font-family:var(--f-display);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.12em;color:var(--blue);margin:22px 0 8px;display:flex;align-items:center;gap:10px}
 .month::after{content:"";flex:1;height:1px;background:var(--line)}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
@@ -222,7 +250,7 @@ h2::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:6px;
 </div></div>
 
 <main><div class="wrap">
-  <section id="termine"><h2>Termine</h2><p class="h2note">Nach Datum sortiert. Vergangene Termine verschwinden automatisch. „nicht angegeben“ heißt, dass der Anbieter dazu nichts veröffentlicht hat.</p><p class="meld1">✉ Termin fehlt oder hat sich geändert? <a href="mailto:eiskalender@proton.me?subject=Termin%20f%C3%BCr%20den%20Hockeykalender&body=Hallo%20Hockeykalender-Team%2C%0A%0Abitte%20folgenden%20Termin%20eintragen%20/%20korrigieren%3A%0A%0AAnbieter%3A%0ATitel%20des%20Angebots%3A%0ADatum%20%28von%E2%80%93bis%29%3A%0AOrt%20/%20Halle%3A%0AJahrg%C3%A4nge%3A%0APreis%3A%0ALink%20zur%20Anmeldung%3A%0AHinweis%20%28z.%20B.%20ausgebucht%2C%20abgesagt%29%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe" data-umami-event="Termin-melden-Zeile">Schreib uns</a></p><div id="tl"></div><div class="meld2"><strong>Du bietest Camps oder Trainings an?</strong><p>Schick uns deine Termine – kostenlos eingetragen, meist innerhalb von 1–2 Tagen.</p><a href="mailto:eiskalender@proton.me?subject=Termin%20f%C3%BCr%20den%20Hockeykalender&body=Hallo%20Hockeykalender-Team%2C%0A%0Abitte%20folgenden%20Termin%20eintragen%20/%20korrigieren%3A%0A%0AAnbieter%3A%0ATitel%20des%20Angebots%3A%0ADatum%20%28von%E2%80%93bis%29%3A%0AOrt%20/%20Halle%3A%0AJahrg%C3%A4nge%3A%0APreis%3A%0ALink%20zur%20Anmeldung%3A%0AHinweis%20%28z.%20B.%20ausgebucht%2C%20abgesagt%29%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe" data-umami-event="Termin-melden-Kasten">Termin melden</a></div></section>
+  <section id="termine"><h2>Termine</h2><p class="h2note">Nach Datum sortiert. Vergangene Termine verschwinden automatisch. „nicht angegeben“ heißt, dass der Anbieter dazu nichts veröffentlicht hat.</p><p class="meld1">✉ Termin fehlt oder hat sich geändert? <a href="mailto:eiskalender@proton.me?subject=Termin%20f%C3%BCr%20den%20Hockeykalender&body=Hallo%20Hockeykalender-Team%2C%0A%0Abitte%20folgenden%20Termin%20eintragen%20/%20korrigieren%3A%0A%0AAnbieter%3A%0ATitel%20des%20Angebots%3A%0ADatum%20%28von%E2%80%93bis%29%3A%0AOrt%20/%20Halle%3A%0AJahrg%C3%A4nge%3A%0APreis%3A%0ALink%20zur%20Anmeldung%3A%0AHinweis%20%28z.%20B.%20ausgebucht%2C%20abgesagt%29%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe" data-umami-event="Termin-melden-Zeile">Schreib uns</a></p><div class="vtog" role="group" aria-label="Ansicht"><button type="button" class="tb" data-view="liste" aria-pressed="true">Liste</button><button type="button" class="tb" data-view="monat" aria-pressed="false">Monat</button><button type="button" class="tb" data-view="woche" aria-pressed="false">Woche</button></div><div id="kal" class="kal" hidden></div><div id="tl"></div><div class="meld2"><strong>Du bietest Camps oder Trainings an?</strong><p>Schick uns deine Termine – kostenlos eingetragen, meist innerhalb von 1–2 Tagen.</p><a href="mailto:eiskalender@proton.me?subject=Termin%20f%C3%BCr%20den%20Hockeykalender&body=Hallo%20Hockeykalender-Team%2C%0A%0Abitte%20folgenden%20Termin%20eintragen%20/%20korrigieren%3A%0A%0AAnbieter%3A%0ATitel%20des%20Angebots%3A%0ADatum%20%28von%E2%80%93bis%29%3A%0AOrt%20/%20Halle%3A%0AJahrg%C3%A4nge%3A%0APreis%3A%0ALink%20zur%20Anmeldung%3A%0AHinweis%20%28z.%20B.%20ausgebucht%2C%20abgesagt%29%3A%0A%0AViele%20Gr%C3%BC%C3%9Fe" data-umami-event="Termin-melden-Kasten">Termin melden</a></div></section>
   <details id="laufend" class="sec"><summary><h2><span id="hLL">Laufend buchbare Angebote</span> <span class="n" id="nLL"></span></h2></summary><p class="h2note" id="pLL">Regelmäßige Trainings, Hockeyschulen und Privatstunden ohne festen Einzeltermin.</p><div class="list" id="ll"></div></details>
   <details id="ohne" class="sec"><summary><h2>Nächster Termin noch nicht veröffentlicht <span class="n" id="nOL"></span></h2></summary><p class="h2note">Anbieter mit Camps oder Kursen, deren nächste Termine noch nicht online stehen.</p><div class="ohne" id="ol"></div></details>
   <details id="campanbieter" class="sec"><summary><h2>Alle Camp-Anbieter <span class="n" id="nCP"></span></h2></summary><p class="h2note">Alle erfassten Anbieter mit Camps, nach Land sortiert. Ein Klick auf den Namen zeigt oben nur die Camps dieses Anbieters. Anbieter ohne aktuellen Termin stehen mit „Termine folgen“ in der Liste.</p><div class="prov camps" id="campProv"></div></details>
@@ -259,8 +287,8 @@ h2::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:6px;
   </details>
 </div></footer>
 
-<script src="orte.js?v=202611302347"></script>
-<script src="daten.js?v=202611302347"></script>
+<script src="orte.js?v=202611302352"></script>
+<script src="daten.js?v=202611302352"></script>
 <script>
 const LANDNAME={DE:"Deutschland",AT:"Österreich",CH:"Schweiz",CZ:"Tschechien"};
 const AK=[["U9",2018,2019],["U11",2016,2017],["U13",2014,2015],["U15",2012,2013],["U17",2010,2011],["U20",2007,2009]];
@@ -426,12 +454,52 @@ function getF(){return {ak:SEL.ak.slice(),pos:SEL.pos,kat:SEL.kat,land:SEL.land.
 /* Termine seitenweise: render() setzt die Anzeige auf die ersten PAGE Termine zurück, draw() zeichnet ohne Zurücksetzen */
 const PAGE=30;var LIMIT=PAGE;
 function render(){LIMIT=PAGE;draw();}
+/* Monats- und Wochenansicht: zeigt dieselben gefilterten Termine wie die Liste. Lange Kurse (über 14 Tage) nur am Starttag. */
+var VIEW="liste",KD=null,KSEL=null;try{VIEW=localStorage.getItem("hk-view")||"liste";if(!/^(liste|monat|woche)$/.test(VIEW))VIEW="liste";}catch(_){}
+var WT=["Mo","Di","Mi","Do","Fr","Sa","So"],WTL=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
+function isoD(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function pD(x){var a=x.split("-");return new Date(+a[0],a[1]-1,+a[2]);}
+function plus(d,n){var r=new Date(d);r.setDate(r.getDate()+n);return r;}
+function wd(d){return (d.getDay()+6)%7;}
+function lang(e){return (pD(e.bis)-pD(e.von))/864e5>14;}
+function amTag(list,iso){return list.filter(function(e){return lang(e)?e.von===iso:e.von<=iso&&e.bis>=iso;});}
+function kurz(d){return d.getDate()+"."+(d.getMonth()+1)+".";}
+function wkItem(e){var st=status(e.plaetze),d=distOf(e);
+  return '<details class="wk k'+esc(e.kat||"")+'"><summary><b>'+esc(e.titel)+'</b><small>'+esc(e.anbieter)+" · "+esc(e.ort)+(d!==null?" · ca. "+(d<10?"< 10":Math.round(d/5)*5)+" km":"")+(e.von!==e.bis?" · "+fmtShort(e.von)+"–"+fmtShort(e.bis):"")+(st==="full"?" · ausgebucht":"")+"</small></summary>"+cardTermin(e)+"</details>";}
+function drawKal(list){
+  var t=todayISO(),T=pD(t),h="";
+  if(!KD)KD=T;
+  if(VIEW==="monat"){
+    var m0=new Date(KD.getFullYear(),KD.getMonth(),1),m1=new Date(KD.getFullYear(),KD.getMonth()+1,0);
+    h+='<div class="khead"><button type="button" class="knav" data-knav="-1" aria-label="Voriger Monat">‹</button><strong>'+MON[m0.getMonth()]+" "+m0.getFullYear()+'</strong><button type="button" class="knav" data-knav="1" aria-label="Nächster Monat">›</button></div><div class="kgrid">'+WT.map(function(w){return '<div class="kwd">'+w+"</div>";}).join("");
+    for(var i=0;i<wd(m0);i++)h+='<div class="kday leer"></div>';
+    if(!KSEL||KSEL.slice(0,7)!==isoD(m0).slice(0,7)){KSEL=null;for(var d=new Date(m0);d<=m1;d=plus(d,1)){var x=isoD(d);if(x>=t&&amTag(list,x).length){KSEL=x;break;}}}
+    for(var d=new Date(m0);d<=m1;d=plus(d,1)){var x=isoD(d),n=x<t?0:amTag(list,x).length;
+      h+='<button type="button" class="kday'+(x===t?" heute":"")+(x<t?" weg":"")+'" data-kday="'+x+'" aria-pressed="'+(x===KSEL)+'" aria-label="'+d.getDate()+". "+MON[d.getMonth()]+": "+n+' Termine"><span class="kn">'+d.getDate()+"</span>"+(n?'<span class="kc">'+n+"</span>":"")+"</button>";}
+    h+="</div>";
+    if(KSEL){var L=amTag(list,KSEL),D=pD(KSEL);h+='<div class="ktitel">'+WTL[wd(D)]+", "+kurz(D)+" – "+L.length+" Termin"+(L.length===1?"":"e")+'</div><div class="list">'+L.map(cardTermin).join("")+"</div>";}
+    else h+='<div class="knote">Keine Termine in diesem Monat für diese Auswahl.</div>';
+  }else{
+    var w0=plus(KD,-wd(KD)),w6=plus(w0,6);
+    h+='<div class="khead"><button type="button" class="knav" data-knav="-1" aria-label="Vorige Woche">‹</button><strong>'+kurz(w0)+" – "+kurz(w6)+w6.getFullYear()+'</strong><button type="button" class="knav" data-knav="1" aria-label="Nächste Woche">›</button></div>';
+    for(var k=0;k<7;k++){var D=plus(w0,k),x=isoD(D),L=x<t?[]:amTag(list,x);
+      h+='<div class="wtag'+(x===t?" heute":"")+'"><h3>'+WTL[k]+", "+kurz(D)+(L.length?" <span>"+L.length+" Termin"+(L.length===1?"":"e")+"</span>":"")+"</h3>"+(x<t?'<div class="wleer">vorbei</div>':L.length?L.map(wkItem).join(""):'<div class="wleer">keine Termine</div>')+"</div>";}
+  }
+  h+='<p class="knote">Kurse über mehrere Wochen stehen nur an ihrem Starttag. Laufende Angebote ohne festes Datum findest du weiter unten.</p>';
+  $("kal").innerHTML=h;
+}
+function syncView(){document.querySelectorAll("[data-view]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.view===VIEW));});}
+document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-view],[data-knav],[data-kday]");if(!b)return;
+  if(b.dataset.view){VIEW=b.dataset.view;try{localStorage.setItem("hk-view",VIEW);}catch(_){}KD=null;KSEL=null;syncView();draw();if(window.umami)umami.track("Ansicht "+VIEW);return;}
+  if(b.dataset.knav){var n=+b.dataset.knav;KD=VIEW==="monat"?new Date(KD.getFullYear(),KD.getMonth()+n,1):plus(KD,7*n);KSEL=null;draw();return;}
+  if(b.dataset.kday){KSEL=b.dataset.kday;draw();}});
 function draw(){
   var f=getF(),t=todayISO();
   var list=DATA.filter(function(e){return e.bis>=t&&matches(e,f,true);});
   var html="",cur="";
   list.slice(0,LIMIT).forEach(function(e){var m=e.von<t?t.slice(0,7):e.von.slice(0,7);if(m!==cur){if(cur)html+="</div>";cur=m;html+='<div class="month">'+MON[+m.slice(5,7)-1]+" "+m.slice(0,4)+'</div><div class="list">';}html+=cardTermin(e);});
   if(cur)html+="</div>";
+  var kal=VIEW!=="liste";$("kal").hidden=!kal;$("tl").hidden=kal;if(kal)drawKal(list);
   var rest=list.length-LIMIT;
   if(rest>0)html+='<div class="more"><button type="button" data-more="'+PAGE+'">Weitere '+Math.min(PAGE,rest)+' anzeigen</button>'+(rest>PAGE?'<button type="button" class="all" data-more="all">Alle '+list.length+' anzeigen</button>':"")+"<span>"+Math.min(LIMIT,list.length)+" von "+list.length+" Terminen</span></div>";
   $("tl").innerHTML=html||'<div class="empty">Keine Termine für diese Auswahl. Filter lockern oder zurücksetzen.</div>';
@@ -483,6 +551,7 @@ function draw(){
     try{var s=JSON.parse(localStorage.getItem("nek-filter")||"null");if(s){if(s.reg){regBuild();$("fReg").value=s.reg;if($("fReg").value!==s.reg)$("fReg").value="";}SEL.km=[50,100,200].indexOf(s.km)>=0?s.km:0;}
       var g=JSON.parse(localStorage.getItem("hk-geo")||"null");if(g&&typeof g.lat==="number"&&typeof g.lon==="number"){GEO=g;if(!g.gps)$("fVon").value=g.name||"";msg("Entfernungen ab "+(g.gps?"deinem Standort":g.name)+" (Luftlinie)");}}catch(_){}
   })();
+  if(/^#t-/.test(location.hash))VIEW="liste";syncView();
   syncBtns();
   $("fQ").addEventListener("input",render);
   $("reset").addEventListener("click",function(){["fAnb","fQ"].forEach(function(id){$(id).value="";});SEL.land=[];SEL.ak=[];SEL.pos="";SEL.kat="";SEL.mon=[];$("fReg").value="";SEL.km=0;GEO=null;try{localStorage.removeItem("hk-geo");}catch(_){}$("fVon").value="";$("geoMsg").textContent="";if(window.regBuild)regBuild();syncBtns();$("fFull").checked=false;$("fNoJg").checked=true;$("fWatch").checked=false;render();});
