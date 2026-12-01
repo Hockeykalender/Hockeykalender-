@@ -90,7 +90,7 @@ var EX={
 "Merkliste kann in diesem Browser nicht dauerhaft gespeichert werden.":["Seznam sledovaných nelze v tomto prohlížeči trvale uložit.","The watch list cannot be saved permanently in this browser."],
 "Speichern hat nicht geklappt, bitte erneut versuchen.":["Uložení se nepovedlo, zkuste to prosím znovu.","Saving failed, please try again."],
 "Mo":["Po","Mon"],"Di":["Út","Tue"],"Mi":["St","Wed"],"Do":["Čt","Thu"],"Fr":["Pá","Fri"],"Sa":["So","Sat"],"So":["Ne","Sun"],
-"Ok":["Ok","Ok"]
+"Wo?":["Kde?","Where?"],"Überall":["Všude","Anywhere"]
 };
 var REG={
 "Bayern":["Bavorsko","Bavaria"],"Baden-Württemberg":["Bádensko-Württembersko","Baden-Württemberg"],"Niedersachsen":["Dolní Sasko","Lower Saxony"],"Nordrhein-Westfalen":["Severní Porýní-Vestfálsko","North Rhine-Westphalia"],
@@ -101,6 +101,7 @@ var REG={
 "Zürich":["Curych","Zurich"],"Bern":["Bern","Bern"],"Luzern":["Lucern","Lucerne"],"Genf":["Ženeva","Geneva"],"Waadt":["Vaud","Vaud"],"Wallis":["Valais","Valais"],"Tessin":["Ticino","Ticino"],
 "Graubünden":["Graubünden","Grisons"],"Freiburg":["Fribourg","Fribourg"],"Neuenburg":["Neuchâtel","Neuchâtel"],"Basel-Stadt":["Basilej-město","Basel-Stadt"],"St. Gallen":["Sankt Gallen","St. Gallen"],
 "Praha":["Praha","Prague"]};
+window.HKREG=function(k){return REG.hasOwnProperty(k)?REG[k][I]:k;};window.HKT=function(k){return EX.hasOwnProperty(k)?EX[k][I]:k;};
 var MO=["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"],
 MOK=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"],
 MOcs=["leden","únor","březen","duben","květen","červen","červenec","srpen","září","říjen","listopad","prosinec"],
@@ -160,7 +161,7 @@ function tr(t,dataNode){var a=t.match(/^\s*/)[0],z=t.match(/\s*$/)[0],k=t.trim()
   return null;}
 var SKIP=/^(SCRIPT|STYLE|TEXTAREA)$/;
 function isData(el){return !!(el&&el.closest&&el.closest("dd,.chip"));}
-function noTr(el){return !el||!!el.closest("#impressum,.card h3,.who,.notiz,.ctitle,details.wk>summary,[data-notr],#orteListe,.cn,.prov a,#fAnb");}
+function noTr(el){return !el||!!el.closest("#impressum,.card h3,.who,.notiz,.ctitle,details.wk>summary,[data-notr],#orteListe,.cn,.prov a,#fAnb,#woSum");}
 function doText(n){var p=n.parentElement;if(!p||noTr(p)||p.__hkDone===n.nodeValue)return;var r=tr(n.nodeValue,isData(p));if(r!==null&&r!==n.nodeValue){n.nodeValue=r;}p.__hkDone=n.nodeValue;}
 var ATTR=["placeholder","aria-label","title","label"];
 function doEl(el){if(el.nodeType!==1||el.closest("#impressum"))return;ATTR.forEach(function(a){if(el.hasAttribute(a)){var v=el.getAttribute(a),r=tr(v,false);if(r!==null&&r!==v)el.setAttribute(a,r);}});
@@ -171,7 +172,8 @@ function walk(root){if(root.nodeType===3){doText(root);return;}if(root.nodeType!
   var n,ts=[];while(n=w.nextNode())ts.push(n);ts.forEach(function(n){n.nodeType===3?doText(n):doEl(n);});}
 var busy=false;
 var mo=new MutationObserver(function(list){if(busy)return;busy=true;try{list.forEach(function(m){if(m.type==="characterData")doText(m.target);else if(m.type==="attributes")doEl(m.target);else m.addedNodes.forEach(walk);});}finally{busy=false;}});
-function start(){busy=true;walk(document.body);busy=false;mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["aria-label","placeholder","title"]});
+function start(){busy=true;walk(document.body);busy=false;if(typeof window.woSum==="function")try{woSum();}catch(_){}
+  mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["aria-label","placeholder","title"]});
   document.title=I?"Hockeykalender – youth hockey camps, tryouts & training":"Hockeykalender – kempy, tryouty a tréninky pro mládež";}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();

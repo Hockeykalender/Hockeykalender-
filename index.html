@@ -103,6 +103,15 @@ details.wk>.card{border:0;border-top:1px dashed var(--line);border-radius:0 0 6p
 .langsel{position:absolute;top:8px;right:max(12px,env(safe-area-inset-right,0px));z-index:3;display:flex;gap:2px;background:rgba(255,255,255,.12);border-radius:999px;padding:3px}
 .langsel button{font:inherit;font-size:12px;font-weight:700;letter-spacing:.04em;color:#fff;background:none;border:0;border-radius:999px;padding:5px 10px;min-height:30px;cursor:pointer}
 .langsel button[aria-pressed=true]{background:#fff;color:#0b2447}
+.wo{grid-column:1/-1;border:1.5px solid var(--line);border-radius:10px;background:var(--surface)}
+.wo>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:9px 12px;min-height:42px;font-size:14px}
+.wo>summary::-webkit-details-marker{display:none}
+.wo>summary svg{width:17px;height:17px;color:var(--blue);flex:none}
+.wo .wol{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.wo .wov{font-weight:700;color:var(--ink);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wo.aktiv{border-color:var(--blue)}.wo.aktiv .wov{color:var(--blue)}
+.wo .wop{color:var(--muted);transition:transform .15s}.wo[open] .wop{transform:rotate(180deg)}
+.wo .woin{display:grid;gap:10px;padding:2px 12px 12px}
 .month{font-family:var(--f-display);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.12em;color:var(--blue);margin:22px 0 8px;display:flex;align-items:center;gap:10px}
 .month::after{content:"";flex:1;height:1px;background:var(--line)}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
@@ -235,8 +244,10 @@ h2::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:6px;
 <div class="filters"><div class="fmini"><button type="button" class="ftog" id="fTog" aria-expanded="false" aria-label="Filter aufklappen">Filter ▾</button><div class="fchips" id="fChips"></div><input id="fQmini" type="search" placeholder="Suche …" aria-label="Suche" autocomplete="off"><span class="fcnt" id="fCnt"></span></div><div class="wrap">
   <div class="tg" role="group" aria-label="Altersklasse"><span class="tl">Altersklasse</span><div id="gAk" style="display:contents"></div></div>
   <div class="tg" role="group" aria-label="Land"><span class="tl">Land</span><button type="button" class="tb" data-land="" aria-pressed="true">Alle</button><button type="button" class="tb" data-land="DE" aria-pressed="false">Deutschland</button><button type="button" class="tb" data-land="AT" aria-pressed="false">Österreich</button><button type="button" class="tb" data-land="CH" aria-pressed="false">Schweiz</button><button type="button" class="tb" data-land="CZ" aria-pressed="false">Tschechien</button></div>
+  <details class="wo" id="woBox"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span class="wol">Wo?</span><span class="wov" id="woSum">Überall</span><span class="wop" aria-hidden="true">▾</span></summary><div class="woin">
   <div class="tg" role="group" aria-label="Umkreis"><span class="tl">Umkreis</span><button type="button" class="tb" id="fGps" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>Mein Standort</button><input id="fVon" type="search" list="orteListe" placeholder="oder Ort eingeben …" aria-label="Ort für Umkreissuche" autocomplete="off"><datalist id="orteListe"></datalist><button type="button" class="tb" data-km="" aria-pressed="true">Alle</button><button type="button" class="tb" data-km="50" aria-pressed="false">50 km</button><button type="button" class="tb" data-km="100" aria-pressed="false">100 km</button><button type="button" class="tb" data-km="200" aria-pressed="false">200 km</button><span id="geoMsg" role="status"></span></div>
   <label for="fReg">Bundesland / Kanton / Region<select id="fReg"><option value="">Alle</option></select></label>
+  </div></details>
   <div class="tg" role="group" aria-label="Angebot"><span class="tl">Angebot</span><button type="button" class="tb" data-kat="" aria-pressed="true">Alle</button><button type="button" class="tb" data-kat="C" aria-pressed="false">Camps</button><button type="button" class="tb" data-kat="O" aria-pressed="false">Tryouts</button><button type="button" class="tb" data-kat="F" aria-pressed="false">Freies Training</button><button type="button" class="tb" data-kat="L" aria-pressed="false">Laufschule</button><button type="button" class="tb" data-kat="T" aria-pressed="false">Turniere</button></div>
   <div class="tg" role="group" aria-label="Position"><span class="tl">Position</span><button type="button" class="tb" data-pos="" aria-pressed="true">Alle</button><button type="button" class="tb" data-pos="F" aria-pressed="false">Feldspieler</button><button type="button" class="tb" data-pos="G" aria-pressed="false">Goalies</button></div>
   <label for="fAnb">Anbieter<select id="fAnb"><option value="">Alle</option></select></label>
@@ -290,8 +301,8 @@ h2::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:6px;
   </details>
 </div></footer>
 
-<script src="orte.js?v=202612010546"></script>
-<script src="daten.js?v=202612010546"></script>
+<script src="orte.js?v=202612010553"></script>
+<script src="daten.js?v=202612010553"></script>
 <script>
 const LANDNAME={DE:"Deutschland",AT:"Österreich",CH:"Schweiz",CZ:"Tschechien"};
 const AK=[["U9",2018,2019],["U11",2016,2017],["U13",2014,2015],["U15",2012,2013],["U17",2010,2011],["U20",2007,2009]];
@@ -456,7 +467,9 @@ function getF(){return {ak:SEL.ak.slice(),pos:SEL.pos,kat:SEL.kat,land:SEL.land.
 
 /* Termine seitenweise: render() setzt die Anzeige auf die ersten PAGE Termine zurück, draw() zeichnet ohne Zurücksetzen */
 const PAGE=30;var LIMIT=PAGE;
-function render(){LIMIT=PAGE;draw();}
+function woSum(){var t=[],R=window.HKREG||function(x){return x;};if(GEO)t.push(GEO.gps?(window.HKT?HKT("Mein Standort"):"Mein Standort"):GEO.name);if(GEO&&SEL.km)t.push(SEL.km+" km");var r=$("fReg").value;if(r)t.push(R(r));
+  var el=$("woSum");if(!el)return;el.textContent=t.length?t.join(" · "):(window.HKT?HKT("Überall"):"Überall");$("woBox").classList.toggle("aktiv",!!t.length);}
+function render(){LIMIT=PAGE;draw();woSum();}
 /* Monats- und Wochenansicht: zeigt dieselben gefilterten Termine wie die Liste. Lange Kurse (über 14 Tage) nur am Starttag. */
 var VIEW="liste",KD=null,KSEL=null;try{VIEW=localStorage.getItem("hk-view")||"liste";if(!/^(liste|monat|woche)$/.test(VIEW))VIEW="liste";}catch(_){}
 var WT=["Mo","Di","Mi","Do","Fr","Sa","So"],WTL=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
@@ -632,5 +645,5 @@ window.addEventListener("load",function(){var m=location.hash.match(/^#t-(.+)$/)
   if(!document.getElementById(id)){$("reset").click();n=0;grow();}
   var el=document.getElementById(id);if(el){el.scrollIntoView({block:"center"});}});
 </script>
-<script src="i18n.js?v=202612010546"></script>
+<script src="i18n.js?v=202612010553"></script>
 </body></html>
