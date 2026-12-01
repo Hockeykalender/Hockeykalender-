@@ -112,6 +112,8 @@ details.wk>.card{border:0;border-top:1px dashed var(--line);border-radius:0 0 6p
 .wo.aktiv{border-color:var(--blue)}.wo.aktiv .wov{color:var(--blue)}
 .wo .wop{color:var(--muted);transition:transform .15s}.wo[open] .wop{transform:rotate(180deg)}
 .wo .woin{display:grid;gap:10px;padding:2px 12px 12px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.filters .search input{padding:10px 12px 10px 38px;min-height:42px;border-radius:10px;border-width:1.5px;font-size:15px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235b6b7f' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E") no-repeat 12px 50%/18px 18px}
 .month{font-family:var(--f-display);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.12em;color:var(--blue);margin:22px 0 8px;display:flex;align-items:center;gap:10px}
 .month::after{content:"";flex:1;height:1px;background:var(--line)}
 .list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:10px}
@@ -250,8 +252,8 @@ h2::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:6px;
   </div></details>
   <div class="tg" role="group" aria-label="Angebot"><span class="tl">Angebot</span><button type="button" class="tb" data-kat="" aria-pressed="true">Alle</button><button type="button" class="tb" data-kat="C" aria-pressed="false">Camps</button><button type="button" class="tb" data-kat="O" aria-pressed="false">Tryouts</button><button type="button" class="tb" data-kat="F" aria-pressed="false">Freies Training</button><button type="button" class="tb" data-kat="L" aria-pressed="false">Laufschule</button><button type="button" class="tb" data-kat="T" aria-pressed="false">Turniere</button></div>
   <div class="tg" role="group" aria-label="Position"><span class="tl">Position</span><button type="button" class="tb" data-pos="" aria-pressed="true">Alle</button><button type="button" class="tb" data-pos="F" aria-pressed="false">Feldspieler</button><button type="button" class="tb" data-pos="G" aria-pressed="false">Goalies</button></div>
-  <label for="fAnb">Anbieter<select id="fAnb"><option value="">Alle</option></select></label>
-  <label class="search" for="fQ">Suche<input id="fQ" type="search" placeholder="Ort, Titel, Anbieter, Goalie …" autocomplete="off"></label>
+  <details class="wo" id="anbBox"><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="wol">Anbieter</span><span class="wov" id="anbSum">Alle</span><span class="wop" aria-hidden="true">▾</span></summary><div class="woin"><select id="fAnb" aria-label="Anbieter"><option value="">Alle</option></select></div></details>
+  <label class="search" for="fQ"><span class="vh">Suche</span><input id="fQ" type="search" placeholder="Suchen: Ort, Titel, Anbieter …" aria-label="Suche" autocomplete="off"></label>
   <div class="tg" role="group" aria-label="Zeitraum"><span class="tl">Zeitraum</span><div id="gMon" style="display:contents"></div></div>
   <div class="row2">
     <label for="fFull"><input id="fFull" type="checkbox"> Ausgebuchte ausblenden</label>
@@ -301,8 +303,8 @@ h2::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:6px;
   </details>
 </div></footer>
 
-<script src="orte.js?v=202612010553"></script>
-<script src="daten.js?v=202612010553"></script>
+<script src="orte.js?v=202612010559"></script>
+<script src="daten.js?v=202612010559"></script>
 <script>
 const LANDNAME={DE:"Deutschland",AT:"Österreich",CH:"Schweiz",CZ:"Tschechien"};
 const AK=[["U9",2018,2019],["U11",2016,2017],["U13",2014,2015],["U15",2012,2013],["U17",2010,2011],["U20",2007,2009]];
@@ -469,7 +471,8 @@ function getF(){return {ak:SEL.ak.slice(),pos:SEL.pos,kat:SEL.kat,land:SEL.land.
 const PAGE=30;var LIMIT=PAGE;
 function woSum(){var t=[],R=window.HKREG||function(x){return x;};if(GEO)t.push(GEO.gps?(window.HKT?HKT("Mein Standort"):"Mein Standort"):GEO.name);if(GEO&&SEL.km)t.push(SEL.km+" km");var r=$("fReg").value;if(r)t.push(R(r));
   var el=$("woSum");if(!el)return;el.textContent=t.length?t.join(" · "):(window.HKT?HKT("Überall"):"Überall");$("woBox").classList.toggle("aktiv",!!t.length);}
-function render(){LIMIT=PAGE;draw();woSum();}
+function anbSum(){var a=$("fAnb").value,el=$("anbSum");if(!el)return;el.textContent=a||(window.HKT?HKT("Alle"):"Alle");$("anbBox").classList.toggle("aktiv",!!a);}
+function render(){LIMIT=PAGE;draw();woSum();anbSum();}
 /* Monats- und Wochenansicht: zeigt dieselben gefilterten Termine wie die Liste. Lange Kurse (über 14 Tage) nur am Starttag. */
 var VIEW="liste",KD=null,KSEL=null;try{VIEW=localStorage.getItem("hk-view")||"liste";if(!/^(liste|monat|woche)$/.test(VIEW))VIEW="liste";}catch(_){}
 var WT=["Mo","Di","Mi","Do","Fr","Sa","So"],WTL=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
@@ -537,6 +540,7 @@ function draw(){
 }
 (function(){
   try{var s=JSON.parse(localStorage.getItem("nek-filter")||"null");if(s){SEL.ak=Array.isArray(s.ak)?s.ak.filter(function(a){return AK.some(function(k){return k[0]===a;});}):[];SEL.pos=s.pos==="F"||s.pos==="G"?s.pos:"";SEL.kat=/^[CFLOT]$/.test(s.kat||"")?s.kat:"";SEL.land=Array.isArray(s.land)?s.land.filter(function(x){return /^(DE|AT|CH|CZ)$/.test(x);}):(/^(DE|AT|CH|CZ)$/.test(s.land||"")?[s.land]:[]);$("fAnb").value=s.anb||"";$("fQ").value=s.q||"";$("fFull").checked=!!s.full;$("fNoJg").checked=s.noJg!==false;var t0=todayISO().slice(0,7);SEL.mon=Array.isArray(s.mon)?s.mon.filter(function(k){return /^\d{4}-\d\d$/.test(k)&&k>=t0&&document.querySelector('[data-mon="'+k+'"]');}):[];}}catch(_){}
+  $("fAnb").addEventListener("change",function(){$("anbBox").open=false;});
   ["fAnb","fFull","fNoJg","fWatch"].forEach(function(id){$(id).addEventListener("change",render);});
   document.querySelectorAll("[data-ak]").forEach(function(b){b.addEventListener("click",function(){var v=b.dataset.ak;if(!v)SEL.ak=[];else{var i=SEL.ak.indexOf(v);if(i>=0)SEL.ak.splice(i,1);else SEL.ak.push(v);}syncBtns();render();});});
   document.querySelectorAll("[data-pos]").forEach(function(b){b.addEventListener("click",function(){SEL.pos=b.dataset.pos;syncBtns();render();});});
@@ -645,5 +649,5 @@ window.addEventListener("load",function(){var m=location.hash.match(/^#t-(.+)$/)
   if(!document.getElementById(id)){$("reset").click();n=0;grow();}
   var el=document.getElementById(id);if(el){el.scrollIntoView({block:"center"});}});
 </script>
-<script src="i18n.js?v=202612010553"></script>
+<script src="i18n.js?v=202612010559"></script>
 </body></html>

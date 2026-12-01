@@ -90,7 +90,7 @@ var EX={
 "Merkliste kann in diesem Browser nicht dauerhaft gespeichert werden.":["Seznam sledovaných nelze v tomto prohlížeči trvale uložit.","The watch list cannot be saved permanently in this browser."],
 "Speichern hat nicht geklappt, bitte erneut versuchen.":["Uložení se nepovedlo, zkuste to prosím znovu.","Saving failed, please try again."],
 "Mo":["Po","Mon"],"Di":["Út","Tue"],"Mi":["St","Wed"],"Do":["Čt","Thu"],"Fr":["Pá","Fri"],"Sa":["So","Sat"],"So":["Ne","Sun"],
-"Wo?":["Kde?","Where?"],"Überall":["Všude","Anywhere"]
+"Wo?":["Kde?","Where?"],"Suchen: Ort, Titel, Anbieter …":["Hledat: místo, název, pořadatel …","Search: place, title, provider …"],"Überall":["Všude","Anywhere"]
 };
 var REG={
 "Bayern":["Bavorsko","Bavaria"],"Baden-Württemberg":["Bádensko-Württembersko","Baden-Württemberg"],"Niedersachsen":["Dolní Sasko","Lower Saxony"],"Nordrhein-Westfalen":["Severní Porýní-Vestfálsko","North Rhine-Westphalia"],
@@ -161,7 +161,7 @@ function tr(t,dataNode){var a=t.match(/^\s*/)[0],z=t.match(/\s*$/)[0],k=t.trim()
   return null;}
 var SKIP=/^(SCRIPT|STYLE|TEXTAREA)$/;
 function isData(el){return !!(el&&el.closest&&el.closest("dd,.chip"));}
-function noTr(el){return !el||!!el.closest("#impressum,.card h3,.who,.notiz,.ctitle,details.wk>summary,[data-notr],#orteListe,.cn,.prov a,#fAnb,#woSum");}
+function noTr(el){return !el||!!el.closest("#impressum,.card h3,.who,.notiz,.ctitle,details.wk>summary,[data-notr],#orteListe,.cn,.prov a,#fAnb,#woSum,#anbSum");}
 function doText(n){var p=n.parentElement;if(!p||noTr(p)||p.__hkDone===n.nodeValue)return;var r=tr(n.nodeValue,isData(p));if(r!==null&&r!==n.nodeValue){n.nodeValue=r;}p.__hkDone=n.nodeValue;}
 var ATTR=["placeholder","aria-label","title","label"];
 function doEl(el){if(el.nodeType!==1||el.closest("#impressum"))return;ATTR.forEach(function(a){if(el.hasAttribute(a)){var v=el.getAttribute(a),r=tr(v,false);if(r!==null&&r!==v)el.setAttribute(a,r);}});
@@ -172,7 +172,7 @@ function walk(root){if(root.nodeType===3){doText(root);return;}if(root.nodeType!
   var n,ts=[];while(n=w.nextNode())ts.push(n);ts.forEach(function(n){n.nodeType===3?doText(n):doEl(n);});}
 var busy=false;
 var mo=new MutationObserver(function(list){if(busy)return;busy=true;try{list.forEach(function(m){if(m.type==="characterData")doText(m.target);else if(m.type==="attributes")doEl(m.target);else m.addedNodes.forEach(walk);});}finally{busy=false;}});
-function start(){busy=true;walk(document.body);busy=false;if(typeof window.woSum==="function")try{woSum();}catch(_){}
+function start(){busy=true;walk(document.body);busy=false;if(typeof window.woSum==="function")try{woSum();anbSum();}catch(_){}
   mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["aria-label","placeholder","title"]});
   document.title=I?"Hockeykalender – youth hockey camps, tryouts & training":"Hockeykalender – kempy, tryouty a tréninky pro mládež";}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
