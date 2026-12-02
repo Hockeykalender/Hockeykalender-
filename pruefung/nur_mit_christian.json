@@ -1,1 +1,612 @@
-[[12, "Dornbirner EC", "https://bulldogs.hockey"], [14, "EC Black Eagles Bruck", "https://www.meinbezirk.at/steiermark/c-sport/das-sind-die-eishockey-teams-fuer-kinder-in-der-steiermark_a7155057"], [30, "EHC Montafon", "https://www.ehc-montafon.at/nachwuchs/schnuppertraining/"], [45, "Fun Action Sport", "https://fun-actionsport.com/trainingszeit.html"], [55, "Hornets Spittal", "https://www.hornets-spittal.at/unser-angebot/"], [61, "Kärntner Eishockeyverband (KEHV)", "https://kehv.at/kehv-goalie-kompetenzzentrum/"], [71, "Lower Austria Stars", "https://LASTARS.regfox.com/lower-austria-stars-x-mas-camp"], [83, "SC Hohenems", "https://sc-hohenems.at/nachwuchs/anfaenger-training/"], [92, "Ternitzer Eiswölfe", "https://www.noeeishockey.at/vereine/detail/ehv-ternitzer-eiswoelfe"], [95, "Traunsee Sharks Gmunden", "https://nachwuchs.traunsee-sharks.com/buchen"], [102, "Ultra Stars Spittal", "https://www.ultrastars.at/klub/ultrastars/sider/eishockeyschule"], [111, "Boost Eishockey", "https://boost-eishockey.ch/camps/"], [117, "CP Meyrin", "https://www.cpmeyrin.ch/ecoles-de-hockey/"], [123, "EHC Bern 96", "https://www.bern96.ch/teams/nachwuchsteams/hockeyschule/"], [131, "EHC Engelberg", "https://www.ehcengelberg.ch/home/spieler_werden_-_kinder"], [138, "EHC Lenzerheide-Valbella", "https://gkb-hockeyschule.ch/verein/ehc-lenzerheide-valbella/"], [145, "EHC Sursee", "https://ehcsursee.ch/hockeyschule"], [152, "EHC Winterthur", "https://ehc-winterthur.ch/hockeyschule/"], [162, "Eislaufschule Wallisellen", "https://www.eislaufschulewallisellen.ch/hockey-laufschule"], [175, "HC Ajoie", "https://www.hc-ajoie.ch/fr/Equipes/Mouvement-juniors/Ecole-de-hockey/Ecole-de-hockey.html"], [202, "HC Yverdon-les-Bains", "https://www.hcyverdon.ch/ecole/"], [216, "KSC Küssnacht", "https://ksc-online.ch/hockeyschule"], [218, "Les Aiglons", "https://www.aiglons.ch/rejoins-lecole-de-hockey"], [227, "ProKeyCoach", "https://prokeycoach.odoo.com/event/prokey-boost-day-7/register"], [229, "SC Herisau", "https://scherisau.com/nachwuchs/hockeyschule"], [239, "Shooting Box", "https://shootingbox.ch/tarif"], [261, "Berani Zlín", "https://www.beranizlin.cz/skola-brusleni"], [278, "FEDULOV Hockey Center", "https://www.fedulovcenter.com/"], [283, "HC Baroni Opočno", "https://hokej.opocno.cz/skola-brusleni"], [294, "HC Energie Karlovy Vary", "https://www.hokejkv.cz/pripravka"], [312, "HC Olomouc", "https://www.hc-olomouc.cz/nabor-mladeze"], [319, "HC Škoda Plzeň", "https://www.hcplzen.cz/text/treninky-bruslicky-a-zakladny"], [328, "HC Studénka", "https://www.hc-studenka.cz/hrej-hokej-za-studenku"], [336, "HC Zastávka", "https://hczastavka.cz/skola-brusleni"], [350, "Hokej Bruntál", "https://hcbruntal.cz/"], [365, "ICE ARENA Kateřinky", "https://icearena.cz/katerinky/hokej-katerinky/"], [385, "OLH Spartak Soběslav", "https://spsobeslav.cz/deti-do-brusli"], [401, "Silesia Hockey", "https://silesiahockey.cz/"], [411, "TCC sportovní služby", "https://www.tcc-sportovnisluzby.cz/de/rezervace/kempy/"], [416, "TJ Spartak Nové Město nad Metují", "https://tjspartak.cz/article/1522-Akce-POJD-HRAT-HOKEJ-jiz-po-sedmnacte"], [417, "TJ Sušice", "https://www.hokejsusice.cz/mladez/"], [419, "Trenink4you", "http://trenink4you.cz/"], [431, "Alex Sulzer Eishockey", "https://alexsulzer-eishockey.de/index.php/individuelles-training/"], [441, "Crocodiles Hamburg", "https://www.crocodiles-hamburg.de/fileadmin/PDF/Eishockey-Lauflernschule_infobogen.pdf"], [451, "EC Bad Tölz", "https://toelzer-eissport.de/verein/verein/u7/"], [460, "EG Diez-Limburg", "https://www.egdl.de/rockets/nachwuchs"], [467, "EHC Gelsenkirchen", "https://www.ehc-gelsenkirchen.de/laufschule/informationen"], [479, "Eisadler Dortmund", "https://eisadler.com/laufschule/"], [488, "ERC Lechbruck", "https://erclechbruck.de/laufschule/"], [503, "ESC Kristall Lippstadt", "http://kristall-lippstadt.de/lauflernschule"], [509, "ESV Buchloe", "https://esvb.leinsle.com/piraten-camp-beim-esv-buchloe"], [511, "ESV Dachau", "https://esv-dachau.de/eishockey-schule"], [519, "EV Dingolfing", "https://isarrats.de/lauflernschule/"], [529, "EV Pfronten", "https://www.ev-pfronten.de/nachwuchs/laufschule/"], [534, "GDI Hockey", "https://www.gdihockey.de/camps/termine/"], [539, "Hamburg Sailors e.V.", "https://hamburg-sailors.de/laufschule/"], [550, "ICEREX", "https://www.icerex.de/nachwuchs"], [558, "Lippe Hockey Hamm", "https://www.hockey-lippe-hamm.de/lauflernschule/"], [570, "Ratinger Ice Aliens", "https://icealiens97.de/mini-aliens/"], [578, "SCC Adler Berlin", "https://www.scc-adler.de/adler-teams/laufschule"], [585, "TEV Miesbach", "https://www.tev-miesbach.de/eislaufschule"], [589, "TSG Reutlingen", "https://tsg-reutlingen.de/sportangebote/eishockey-1/nachwuchs"], [600, "Young Roosters Iserlohn", "https://www.youngroosters.de/yrls/"], [602, "SOV Hockeystyle", "https://sov-hockeystyle.com/weihnachntscamp-fuessen-de-2026/"], [606, "nxtmove", "https://www.nxtmove.de/campsmore.html"]]
+[
+ [
+  12,
+  "Dornbirner EC",
+  "https://bulldogs.hockey"
+ ],
+ [
+  14,
+  "EC Black Eagles Bruck",
+  "https://www.meinbezirk.at/steiermark/c-sport/das-sind-die-eishockey-teams-fuer-kinder-in-der-steiermark_a7155057"
+ ],
+ [
+  30,
+  "EHC Montafon",
+  "https://www.ehc-montafon.at/nachwuchs/schnuppertraining/"
+ ],
+ [
+  45,
+  "Fun Action Sport",
+  "https://fun-actionsport.com/trainingszeit.html"
+ ],
+ [
+  55,
+  "Hornets Spittal",
+  "https://www.hornets-spittal.at/unser-angebot/"
+ ],
+ [
+  61,
+  "Kärntner Eishockeyverband (KEHV)",
+  "https://kehv.at/kehv-goalie-kompetenzzentrum/"
+ ],
+ [
+  71,
+  "Lower Austria Stars",
+  "https://LASTARS.regfox.com/lower-austria-stars-x-mas-camp"
+ ],
+ [
+  83,
+  "SC Hohenems",
+  "https://sc-hohenems.at/nachwuchs/anfaenger-training/"
+ ],
+ [
+  92,
+  "Ternitzer Eiswölfe",
+  "https://www.noeeishockey.at/vereine/detail/ehv-ternitzer-eiswoelfe"
+ ],
+ [
+  95,
+  "Traunsee Sharks Gmunden",
+  "https://nachwuchs.traunsee-sharks.com/buchen"
+ ],
+ [
+  102,
+  "Ultra Stars Spittal",
+  "https://www.ultrastars.at/klub/ultrastars/sider/eishockeyschule"
+ ],
+ [
+  111,
+  "Boost Eishockey",
+  "https://boost-eishockey.ch/camps/"
+ ],
+ [
+  117,
+  "CP Meyrin",
+  "https://www.cpmeyrin.ch/ecoles-de-hockey/"
+ ],
+ [
+  123,
+  "EHC Bern 96",
+  "https://www.bern96.ch/teams/nachwuchsteams/hockeyschule/"
+ ],
+ [
+  131,
+  "EHC Engelberg",
+  "https://www.ehcengelberg.ch/home/spieler_werden_-_kinder"
+ ],
+ [
+  138,
+  "EHC Lenzerheide-Valbella",
+  "https://gkb-hockeyschule.ch/verein/ehc-lenzerheide-valbella/"
+ ],
+ [
+  145,
+  "EHC Sursee",
+  "https://ehcsursee.ch/hockeyschule"
+ ],
+ [
+  152,
+  "EHC Winterthur",
+  "https://ehc-winterthur.ch/hockeyschule/"
+ ],
+ [
+  162,
+  "Eislaufschule Wallisellen",
+  "https://www.eislaufschulewallisellen.ch/hockey-laufschule"
+ ],
+ [
+  175,
+  "HC Ajoie",
+  "https://www.hc-ajoie.ch/fr/Equipes/Mouvement-juniors/Ecole-de-hockey/Ecole-de-hockey.html"
+ ],
+ [
+  202,
+  "HC Yverdon-les-Bains",
+  "https://www.hcyverdon.ch/ecole/"
+ ],
+ [
+  216,
+  "KSC Küssnacht",
+  "https://ksc-online.ch/hockeyschule"
+ ],
+ [
+  218,
+  "Les Aiglons",
+  "https://www.aiglons.ch/rejoins-lecole-de-hockey"
+ ],
+ [
+  227,
+  "ProKeyCoach",
+  "https://prokeycoach.odoo.com/event/prokey-boost-day-7/register"
+ ],
+ [
+  229,
+  "SC Herisau",
+  "https://scherisau.com/nachwuchs/hockeyschule"
+ ],
+ [
+  239,
+  "Shooting Box",
+  "https://shootingbox.ch/tarif"
+ ],
+ [
+  261,
+  "Berani Zlín",
+  "https://www.beranizlin.cz/skola-brusleni"
+ ],
+ [
+  278,
+  "FEDULOV Hockey Center",
+  "https://www.fedulovcenter.com/"
+ ],
+ [
+  283,
+  "HC Baroni Opočno",
+  "https://hokej.opocno.cz/skola-brusleni"
+ ],
+ [
+  294,
+  "HC Energie Karlovy Vary",
+  "https://www.hokejkv.cz/pripravka"
+ ],
+ [
+  312,
+  "HC Olomouc",
+  "https://www.hc-olomouc.cz/nabor-mladeze"
+ ],
+ [
+  319,
+  "HC Škoda Plzeň",
+  "https://www.hcplzen.cz/text/treninky-bruslicky-a-zakladny"
+ ],
+ [
+  328,
+  "HC Studénka",
+  "https://www.hc-studenka.cz/hrej-hokej-za-studenku"
+ ],
+ [
+  336,
+  "HC Zastávka",
+  "https://hczastavka.cz/skola-brusleni"
+ ],
+ [
+  350,
+  "Hokej Bruntál",
+  "https://hcbruntal.cz/"
+ ],
+ [
+  365,
+  "ICE ARENA Kateřinky",
+  "https://icearena.cz/katerinky/hokej-katerinky/"
+ ],
+ [
+  385,
+  "OLH Spartak Soběslav",
+  "https://spsobeslav.cz/deti-do-brusli"
+ ],
+ [
+  401,
+  "Silesia Hockey",
+  "https://silesiahockey.cz/"
+ ],
+ [
+  411,
+  "TCC sportovní služby",
+  "https://www.tcc-sportovnisluzby.cz/de/rezervace/kempy/"
+ ],
+ [
+  416,
+  "TJ Spartak Nové Město nad Metují",
+  "https://tjspartak.cz/article/1522-Akce-POJD-HRAT-HOKEJ-jiz-po-sedmnacte"
+ ],
+ [
+  417,
+  "TJ Sušice",
+  "https://www.hokejsusice.cz/mladez/"
+ ],
+ [
+  419,
+  "Trenink4you",
+  "http://trenink4you.cz/"
+ ],
+ [
+  431,
+  "Alex Sulzer Eishockey",
+  "https://alexsulzer-eishockey.de/index.php/individuelles-training/"
+ ],
+ [
+  441,
+  "Crocodiles Hamburg",
+  "https://www.crocodiles-hamburg.de/fileadmin/PDF/Eishockey-Lauflernschule_infobogen.pdf"
+ ],
+ [
+  451,
+  "EC Bad Tölz",
+  "https://toelzer-eissport.de/verein/verein/u7/"
+ ],
+ [
+  460,
+  "EG Diez-Limburg",
+  "https://www.egdl.de/rockets/nachwuchs"
+ ],
+ [
+  467,
+  "EHC Gelsenkirchen",
+  "https://www.ehc-gelsenkirchen.de/laufschule/informationen"
+ ],
+ [
+  479,
+  "Eisadler Dortmund",
+  "https://eisadler.com/laufschule/"
+ ],
+ [
+  488,
+  "ERC Lechbruck",
+  "https://erclechbruck.de/laufschule/"
+ ],
+ [
+  503,
+  "ESC Kristall Lippstadt",
+  "http://kristall-lippstadt.de/lauflernschule"
+ ],
+ [
+  509,
+  "ESV Buchloe",
+  "https://esvb.leinsle.com/piraten-camp-beim-esv-buchloe"
+ ],
+ [
+  511,
+  "ESV Dachau",
+  "https://esv-dachau.de/eishockey-schule"
+ ],
+ [
+  519,
+  "EV Dingolfing",
+  "https://isarrats.de/lauflernschule/"
+ ],
+ [
+  529,
+  "EV Pfronten",
+  "https://www.ev-pfronten.de/nachwuchs/laufschule/"
+ ],
+ [
+  534,
+  "GDI Hockey",
+  "https://www.gdihockey.de/camps/termine/"
+ ],
+ [
+  539,
+  "Hamburg Sailors e.V.",
+  "https://hamburg-sailors.de/laufschule/"
+ ],
+ [
+  550,
+  "ICEREX",
+  "https://www.icerex.de/nachwuchs"
+ ],
+ [
+  558,
+  "Lippe Hockey Hamm",
+  "https://www.hockey-lippe-hamm.de/lauflernschule/"
+ ],
+ [
+  570,
+  "Ratinger Ice Aliens",
+  "https://icealiens97.de/mini-aliens/"
+ ],
+ [
+  578,
+  "SCC Adler Berlin",
+  "https://www.scc-adler.de/adler-teams/laufschule"
+ ],
+ [
+  585,
+  "TEV Miesbach",
+  "https://www.tev-miesbach.de/eislaufschule"
+ ],
+ [
+  589,
+  "TSG Reutlingen",
+  "https://tsg-reutlingen.de/sportangebote/eishockey-1/nachwuchs"
+ ],
+ [
+  600,
+  "Young Roosters Iserlohn",
+  "https://www.youngroosters.de/yrls/"
+ ],
+ [
+  602,
+  "SOV Hockeystyle",
+  "https://sov-hockeystyle.com/weihnachntscamp-fuessen-de-2026/"
+ ],
+ [
+  606,
+  "nxtmove",
+  "https://www.nxtmove.de/campsmore.html"
+ ],
+ [
+  8,
+  "BROKENSTICKS",
+  "https://brokensticks.at"
+ ],
+ [
+  15,
+  "EC Bregenzerwald",
+  "https://ecbregenzerwald.at/nachwuchs/"
+ ],
+ [
+  23,
+  "EC VSV Juniors",
+  "https://www.ecvsv.at/juniors/bambinis/"
+ ],
+ [
+  31,
+  "EHC Tulln",
+  "https://www.ehc-tulln.at/"
+ ],
+ [
+  47,
+  "Graz99ers",
+  "https://99jrs.at"
+ ],
+ [
+  56,
+  "HTC Black Bulls Ferlach",
+  "https://htc.or.at/"
+ ],
+ [
+  70,
+  "LE Kings",
+  "https://le-kings.at/nachwuchs"
+ ],
+ [
+  85,
+  "Sportareal Leithana / Icehawks",
+  "https://leithana.at/ice-arena-skatemill/"
+ ],
+ [
+  94,
+  "Tiroler Eishockeyverband",
+  "https://tehv.at/dein-tehv/kids-training"
+ ],
+ [
+  103,
+  "VEU Feldkirch",
+  "https://www.veu-feldkirch.at/hockey-school/"
+ ],
+ [
+  112,
+  "Box Arena",
+  "https://www.boxarena.ch/"
+ ],
+ [
+  124,
+  "EHC Biel-Bienne Spirit",
+  "https://www.ehcb.ch/de/spirit/hockeyschule-by-watchcity"
+ ],
+ [
+  132,
+  "EHC Flims",
+  "https://gkb-hockeyschule.ch/verein/ehc-flims/"
+ ],
+ [
+  139,
+  "EHC Olten",
+  "https://www.ehco.ch/nachwuchs/e-h-hockeyschule"
+ ],
+ [
+  146,
+  "EHC Thalwil",
+  "https://ehcthalwil.ch/hockeyschule"
+ ],
+ [
+  153,
+  "EHC Zuchwil Regio",
+  "https://ehczr.ch/hockeyschule/"
+ ],
+ [
+  164,
+  "EV Dielsdorf-Niederhasli",
+  "https://www.evdn.ch/hockeyschule/"
+ ],
+ [
+  176,
+  "HC Albula",
+  "https://gkb-hockeyschule.ch/verein/hc-albula/"
+ ],
+ [
+  185,
+  "HC Luzern",
+  "https://www.hcluzern.ch/hockeyschule/"
+ ],
+ [
+  194,
+  "HC Seetal",
+  "https://www.hcseetal.ch/spielbetrieb/nachwuchs/hockeyschule"
+ ],
+ [
+  203,
+  "HC Zernez",
+  "https://gkb-hockeyschule.ch/verein/hc-zernez/"
+ ],
+ [
+  219,
+  "Les Griffons",
+  "https://hc.lesgriffons.ch/team/ecole-de-hockey/"
+ ],
+ [
+  230,
+  "SC Langenthal",
+  "https://sclangenthal.ch/teams/nachwuchs/bkw-hockeyschule"
+ ],
+ [
+  243,
+  "Skill Drill Academy",
+  "https://skill-drill-academy.com/events/sportferien-hockey-camp-februar-2027/"
+ ],
+ [
+  262,
+  "Bílí Tygři Liberec",
+  "https://mladez.hcbilitygri.cz/individualni-treninky"
+ ],
+ [
+  284,
+  "HC Boskovice",
+  "https://hcboskovice.cz/skolicka-brusleni"
+ ],
+ [
+  295,
+  "HC Frýdek-Místek",
+  "https://hokej.hcf-m.cz/clanek_mladez.asp"
+ ],
+ [
+  305,
+  "HC Letci Letňany",
+  "https://www.hcletci.cz/nabor-letcu"
+ ],
+ [
+  313,
+  "HC Pilsen Wolves",
+  "https://pilsen-wolves.cz/"
+ ],
+ [
+  320,
+  "HC Skuteč",
+  "https://www.hcskutec.cz/mladez/nabor/"
+ ],
+ [
+  329,
+  "HC Světlá nad Sázavou",
+  "https://hcsvetlans.cz/prijdte-v-pondeli-21-zari-s-detmi-na-nabor-a-uzijte-si-spoustu-hokejove-zabavy"
+ ],
+ [
+  338,
+  "HCM Warriors Brno",
+  "https://www.hcmwarriorbrno.cz/nabor-deti-pridejte-se-k-nam/t1369"
+ ],
+ [
+  351,
+  "Hokej Krnov mládež",
+  "https://www.hokej-krnov-mladez.cz/tyden-hokeje-v-krnove-23-9-2026/"
+ ],
+ [
+  372,
+  "KVB Sport",
+  "https://www.kvbsport.cz/treninky/"
+ ],
+ [
+  389,
+  "PJ Hockey",
+  "https://www.pjhockey.cz/o-tr%C3%A9ninku"
+ ],
+ [
+  402,
+  "Silesia Skills Center",
+  "https://silesia-skills.cz/"
+ ],
+ [
+  412,
+  "TEAMBHA",
+  "https://teambha.cz/vanocni-trenink/"
+ ],
+ [
+  420,
+  "VHK Robe Vsetín",
+  "https://www.vhkvsetin.cz/development-program"
+ ],
+ [
+  432,
+  "Augsburger EV",
+  "https://augsburger-ev.de/laufschule/information/"
+ ],
+ [
+  442,
+  "DADB33 Pro Goalie Hockey School",
+  "https://goalieschool33.com/coaching/"
+ ],
+ [
+  452,
+  "EC Eisbären Eppelheim",
+  "https://www.eisbaeren-eppelheim.de/de/teams/laufschule-kidzonice/"
+ ],
+ [
+  461,
+  "EG Woodstocks Augsburg",
+  "https://eg-woodstocks.de/"
+ ],
+ [
+  469,
+  "EHC Mitterteich",
+  "https://www.ehc-mitterteich.de/nachwuchs"
+ ],
+ [
+  481,
+  "Eishalle Wabern",
+  "https://www.eishalle-wabern.de/eishockey/wes/"
+ ],
+ [
+  489,
+  "ERC Ludwigshafen",
+  "https://ercl.de/kidz-on-ice-laufschule/"
+ ],
+ [
+  496,
+  "ESC Darmstadt (Darmstadt Dukes)",
+  "https://www.darmstadt-dukes.de/team-u7"
+ ],
+ [
+  504,
+  "ESC München",
+  "http://www.esc-muenchen.de/eishockey/laufschule/"
+ ],
+ [
+  512,
+  "ESV Gebensbach",
+  "https://esv-gebensbach.de/schlittschuhkurs/"
+ ],
+ [
+  520,
+  "EV Duisburg",
+  "https://junioren.evd-ev.de/laufschule/"
+ ],
+ [
+  530,
+  "EV Ravensburg",
+  "https://www.ev-ravensburg.de/seite/805903/laufschule.html"
+ ],
+ [
+  540,
+  "HC Landsberg",
+  "https://www.hc-landsberg-nachwuchs.de/home/laufschule"
+ ],
+ [
+  551,
+  "JPHockey",
+  "https://www.jphockey.de/camps/weihnachtscamp-28-12-30-12-26"
+ ],
+ [
+  559,
+  "Löwen Frankfurt Eishockey",
+  "https://www.loewen-nachwuchs.de/verein/events"
+ ],
+ [
+  571,
+  "Real Stars Bergisch Gladbach",
+  "https://www.real-stars.de/laufschule-2/"
+ ],
+ [
+  580,
+  "Soester EG",
+  "https://www.soester-eg.de/laufschule/"
+ ],
+ [
+  591,
+  "VER Selb",
+  "https://www.verselb.de/nachwuchs/laufschule/"
+ ],
+ [
+  601,
+  "IIHA",
+  "https://icehockey-academy.com/de/privatstunden"
+ ]
+]
