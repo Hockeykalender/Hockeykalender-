@@ -74,7 +74,7 @@ O = {
 "Kroměříž":(49.30,17.39,"Zlínský kraj"),"Kuřim":(49.30,16.53,"Jihomoravský kraj"),"Lhota u Vsetína":(49.31,17.96,"Zlínský kraj"),
 "Liberec":(50.77,15.06,"Liberecký kraj"),"Litomyšl":(49.87,16.31,"Pardubický kraj"),"Litoměřice":(50.53,14.13,"Ústecký kraj"),
 "Litvínov":(50.60,13.61,"Ústecký kraj"),"Lomnice nad Popelkou":(50.53,15.37,"Liberecký kraj"),"Mladá Boleslav":(50.41,14.91,"Středočeský kraj"),
-"Most":(50.50,13.64,"Ústecký kraj"),"Moutnice":(49.05,16.74,"Jihomoravský kraj"),"Mělník":(50.35,14.47,"Středočeský kraj"),
+"Mariánské Lázně":(49.96,12.70,"Karlovarský kraj"),"Most":(50.50,13.64,"Ústecký kraj"),"Moutnice":(49.05,16.74,"Jihomoravský kraj"),"Mělník":(50.35,14.47,"Středočeský kraj"),
 "Neratovice":(50.26,14.52,"Středočeský kraj"),"Nové Město nad Metují":(50.34,16.15,"Královéhradecký kraj"),"Nový Jičín":(49.59,18.01,"Moravskoslezský kraj"),
 "Nymburk":(50.19,15.04,"Středočeský kraj"),"Náchod":(50.42,16.16,"Královéhradecký kraj"),"Náměšť nad Oslavou":(49.21,16.16,"Kraj Vysočina"),
 "Olomouc":(49.59,17.25,"Olomoucký kraj"),"Opočno":(50.27,16.11,"Královéhradecký kraj"),"Ostrava":(49.82,18.26,"Moravskoslezský kraj"),
