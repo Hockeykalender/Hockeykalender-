@@ -437,7 +437,7 @@
 "89": {
 "name": "Steel Wings / Black Wings Linz Nachwuchs",
 "url": "https://www.blackwings.at/news/kostenlose-probestunden-bei-den-hockey-days/",
-"suche": "site:blackwings.at news kostenlose probestunden"
+"suche": "site:blackwings.at Hockey Days Probestunden Steel Wings"
 },
 "90": {
 "name": "Stock City Oilers Stockerau",
@@ -582,12 +582,12 @@
 "118": {
 "name": "EC Wollerau",
 "url": "https://ecwollerau.ch/kurs-kategorie/powerskating/",
-"suche": "site:ecwollerau.ch EC Wollerau Powerskating Kinder"
+"suche": "site:ecwollerau.ch Powerskating Kurs"
 },
 "119": {
 "name": "Edgework",
 "url": "https://edgework.ch/de/view/christmas-friends-samstag",
-"suche": "site:edgework.ch Christmas Friends Patch Ice"
+"suche": "site:edgework.ch Edgework Camp Christmas Engelberg"
 },
 "120": {
 "name": "EHC Adelboden",
@@ -797,7 +797,7 @@
 "161": {
 "name": "Eislaufclub Kloten",
 "url": "https://eckloten.ch/kurse/powerskating",
-"suche": "site:eckloten.ch Eislaufclub Kloten Powerskating"
+"suche": "site:eckloten.ch Powerskating Kurse Kloten"
 },
 "162": {
 "name": "Eislaufschule Wallisellen",
@@ -847,7 +847,7 @@
 "171": {
 "name": "Girls Ice Hockey (GIHA)",
 "url": "https://girlsicehockey.ch/events/initiation-girls-ice-hockey-school/",
-"suche": "site:girlsicehockey.ch Initiation Girls Ice Hockey School"
+"suche": "site:girlsicehockey.ch Girls Ice Hockey Lausanne initiations"
 },
 "172": {
 "name": "Glacier Academy",
@@ -972,7 +972,7 @@
 "196": {
 "name": "HC Sörenberg",
 "url": "https://www.soerenbergonice.ch/hockey-schule",
-"suche": "site:soerenbergonice.ch Hockeyschule"
+"suche": "site:soerenbergonice.ch Sörenberg on Ice Hockeyschule"
 },
 "197": {
 "name": "HC Thurgau",
@@ -1047,7 +1047,7 @@
 "211": {
 "name": "Imhof Goaltending",
 "url": "https://imhof-goaltending.ch/course/goalikurs-zuerich/?course_id=26",
-"suche": "site:imhof-goaltending.ch Imhof Goaltending Tageskurs"
+"suche": "site:imhof-goaltending.ch Goalikurs Zürich"
 },
 "212": {
 "name": "Jonas Siegenthaler",
@@ -1122,12 +1122,12 @@
 "226": {
 "name": "powerskating.ch",
 "url": "https://www.powerskating.ch/kursdaten",
-"suche": "site:powerskating.ch Powerskating Kurs"
+"suche": "site:powerskating.ch Kursdaten Workshop Wetzikon"
 },
 "227": {
 "name": "ProKeyCoach",
 "url": "https://prokeycoach.odoo.com/event/prokey-boost-day-7/register",
-"suche": "site:prokeycoach.odoo.com event prokey boost"
+"suche": "site:prokeycoach.odoo.com ProKeyCoach camp Hérémence"
 },
 "228": {
 "name": "SC Bern Future",
@@ -1192,12 +1192,12 @@
 "240": {
 "name": "SIHF",
 "url": "https://www.mssports.ch/events/swiss-ice-hockey-school-trophy-1/infos",
-"suche": "site:mssports.ch Swiss Ice Hockey School Trophy"
+"suche": "site:mssports.ch SIHF Hockeyschule Trophy Olten Sierre"
 },
 "241": {
 "name": "SIHF",
 "url": "https://www.sihf.ch/de/breitensport/maedchen-und-frauen/",
-"suche": "site:sihf.ch Girls U14 3-vs-3 Turnier"
+"suche": "site:sihf.ch Mädchen und Frauen Girls U14 3-vs-3 Turnier Thun Raron"
 },
 "242": {
 "name": "SISM Hockey",
@@ -1222,7 +1222,7 @@
 "246": {
 "name": "Skills4Hockey",
 "url": "https://www.skills4hockey.ch/ch/skills-lektionen",
-"suche": "site:skills4hockey.ch Skills4Hockey"
+"suche": "site:skills4hockey.ch Adventcamp Wollerau Camp Power Skating"
 },
 "247": {
 "name": "Slapshot Academy",
@@ -1272,7 +1272,7 @@
 "256": {
 "name": "Bauer Training Center",
 "url": "https://www.bauer-training-center.com/tournoi-noel",
-"suche": "site:bauer-training-center.com Bauer Training Center camp Noël"
+"suche": "site:bauer-training-center.com camp Noël tournoi try-out"
 },
 "257": {
 "name": "IH PRO (Max Ivanov)",
@@ -1307,7 +1307,7 @@
 "263": {
 "name": "BK ČSLH",
 "url": "https://treneri.ceskyhokej.cz/kempbrankaru",
-"suche": "site:treneri.ceskyhokej.cz kempbrankaru jednodenní camp pro brankáře"
+"suche": "site:treneri.ceskyhokej.cz kemp brankářů"
 },
 "264": {
 "name": "BK Mladá Boleslav",
@@ -1867,7 +1867,7 @@
 "375": {
 "name": "LZ Hockey",
 "url": "https://lzhockey.com/akce/intenzivni-trenink-podzim-2026",
-"suche": "site:lzhockey.com LZ Hockey akce mini kemp Holoubkov Vrskmaň Turnov"
+"suche": "site:lzhockey.com LZ Hockey kemp bruslení"
 },
 "376": {
 "name": "LZ Hockey",
@@ -1912,7 +1912,7 @@
 "384": {
 "name": "okhockey-dc",
 "url": "https://www.okhockey-dc.com/",
-"suche": "site:okhockey-dc.com OK Hockey"
+"suche": "site:okhockey-dc.com okhockey trénink obránců Kuřim"
 },
 "385": {
 "name": "OLH Spartak Soběslav",
@@ -1987,12 +1987,12 @@
 "399": {
 "name": "SCANACT",
 "url": "https://www.youth-hockey-tournaments.com/-t-u12-christmas-cup-2025-czech-republic",
-"suche": "site:youth-hockey-tournaments.com Christmas Cup 2026 Czech Republic U12 U13 U14 U15"
+"suche": "site:youth-hockey-tournaments.com SCANACT Christmas Cup Most"
 },
 "400": {
 "name": "SHS Hockey",
 "url": "https://shshockey.cz/treninkove-programy/",
-"suche": "site:shshockey.cz SHS Hockey kemp"
+"suche": "site:shshockey.cz SHS Hockey tréninkové programy skills camp Moutnice"
 },
 "401": {
 "name": "Silesia Hockey",
@@ -2092,7 +2092,7 @@
 "420": {
 "name": "VHK Robe Vsetín",
 "url": "https://www.vhkvsetin.cz/development-program",
-"suche": "site:vhkvsetin.cz VHK Vsetín development program"
+"suche": "site:vhkvsetin.cz bruslení skills development program Lhota"
 },
 "421": {
 "name": "Vivid Hockey",
@@ -2122,7 +2122,7 @@
 "426": {
 "name": "Bukač Hockey",
 "url": "https://www.bukachockey.com/cs/camps/",
-"suche": "site:bukachockey.com Bukac Hockey Camps"
+"suche": "site:bukachockey.com Bukač Hockey kemp Humpolec"
 },
 "427": {
 "name": "Dube Skills",
@@ -2277,7 +2277,7 @@
 "457": {
 "name": "EC Senden",
 "url": "https://ecsenden.de/foerderverein/",
-"suche": "site:ecsenden.de EC Senden Eislaufschule"
+"suche": "site:ecsenden.de Crocodiles Eislaufschule Kurs"
 },
 "458": {
 "name": "ECDC Memmingen",
@@ -2467,7 +2467,7 @@
 "495": {
 "name": "ERSC Ottobrunn",
 "url": "https://www.ersco.de/sportbereiche/eishockey/laufschule",
-"suche": "site:ersco.de Laufschule Eishockey"
+"suche": "site:ersco.de ERSC Ottobrunn Eishockeyschule Laufschule"
 },
 "496": {
 "name": "ESC Darmstadt (Darmstadt Dukes)",
@@ -2492,7 +2492,7 @@
 "500": {
 "name": "ESC Holzkirchen",
 "url": "https://www.escholzkirchen.de/laufschule/",
-"suche": "site:escholzkirchen.de Laufschule"
+"suche": "site:escholzkirchen.de ESC Holzkirchen Ferienlaufschule Eishockey"
 },
 "501": {
 "name": "ESC Hügelsheim",
@@ -2532,7 +2532,7 @@
 "508": {
 "name": "ESG Esslingen",
 "url": "https://www.esg-esslingen.de/eislaufkurs-fuer-anfaenger-in-den-weihnachtsferien/",
-"suche": "site:esg-esslingen.de ESG Esslingen Eislaufkurs"
+"suche": "site:esg-esslingen.de Eislaufen Anfänger Weihnachtsferien"
 },
 "509": {
 "name": "ESV Buchloe",
@@ -2552,7 +2552,7 @@
 "512": {
 "name": "ESV Gebensbach",
 "url": "https://esv-gebensbach.de/schlittschuhkurs/",
-"suche": "site:esv-gebensbach.de Schlittschuhkurs"
+"suche": "site:esv-gebensbach.de ESV Gebensbach Eislaufen Laufschule Weihnachtsferien"
 },
 "513": {
 "name": "ESV Halle",
@@ -2627,7 +2627,7 @@
 "527": {
 "name": "EV Moosburg",
 "url": "https://ev-moosburg.de/kurse/",
-"suche": "site:ev-moosburg.de EV Moosburg Kurse"
+"suche": "site:ev-moosburg.de Laufschule Eislaufkurs Neujahrskurs"
 },
 "528": {
 "name": "EV Pegnitz",
@@ -2747,7 +2747,7 @@
 "551": {
 "name": "JPHockey",
 "url": "https://www.jphockey.de/camps/weihnachtscamp-28-12-30-12-26",
-"suche": "site:jphockey.de JPHockey Camp"
+"suche": "site:jphockey.de Weihnachtscamp Herne"
 },
 "552": {
 "name": "Jungadler Mannheim",
@@ -2982,7 +2982,7 @@
 "598": {
 "name": "Young Crashers Chemnitz",
 "url": "https://young-crashers.de/torhuetercamp-2026/",
-"suche": "site:young-crashers.de Young Crashers Camp"
+"suche": "site:young-crashers.de Torhütercamp Chemnitz"
 },
 "599": {
 "name": "Young Grizzlys Wolfsburg",
@@ -3017,7 +3017,7 @@
 "605": {
 "name": "PM Coaches",
 "url": "https://www.pmcoaches.eu/camps-2026/silvester-camp-buchloe-26-27/",
-"suche": "site:pmcoaches.eu PM Coaches Camp"
+"suche": "site:pmcoaches.eu Silvester Camp Buchloe"
 },
 "606": {
 "name": "nxtmove",

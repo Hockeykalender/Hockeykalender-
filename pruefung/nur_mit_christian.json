@@ -75,11 +75,6 @@
   "https://www.ehcengelberg.ch/home/spieler_werden_-_kinder"
  ],
  [
-  138,
-  "EHC Lenzerheide-Valbella",
-  "https://gkb-hockeyschule.ch/verein/ehc-lenzerheide-valbella/"
- ],
- [
   145,
   "EHC Sursee",
   "https://ehcsursee.ch/hockeyschule"
@@ -113,11 +108,6 @@
   218,
   "Les Aiglons",
   "https://www.aiglons.ch/rejoins-lecole-de-hockey"
- ],
- [
-  227,
-  "ProKeyCoach",
-  "https://prokeycoach.odoo.com/event/prokey-boost-day-7/register"
  ],
  [
   229,
@@ -315,16 +305,6 @@
   "https://www.youngroosters.de/yrls/"
  ],
  [
-  602,
-  "SOV Hockeystyle",
-  "https://sov-hockeystyle.com/weihnachntscamp-fuessen-de-2026/"
- ],
- [
-  606,
-  "nxtmove",
-  "https://www.nxtmove.de/campsmore.html"
- ],
- [
   8,
   "BROKENSTICKS",
   "https://brokensticks.at"
@@ -385,11 +365,6 @@
   "https://www.ehcb.ch/de/spirit/hockeyschule-by-watchcity"
  ],
  [
-  132,
-  "EHC Flims",
-  "https://gkb-hockeyschule.ch/verein/ehc-flims/"
- ],
- [
   139,
   "EHC Olten",
   "https://www.ehco.ch/nachwuchs/e-h-hockeyschule"
@@ -410,11 +385,6 @@
   "https://www.evdn.ch/hockeyschule/"
  ],
  [
-  176,
-  "HC Albula",
-  "https://gkb-hockeyschule.ch/verein/hc-albula/"
- ],
- [
   185,
   "HC Luzern",
   "https://www.hcluzern.ch/hockeyschule/"
@@ -423,11 +393,6 @@
   194,
   "HC Seetal",
   "https://www.hcseetal.ch/spielbetrieb/nachwuchs/hockeyschule"
- ],
- [
-  203,
-  "HC Zernez",
-  "https://gkb-hockeyschule.ch/verein/hc-zernez/"
  ],
  [
   219,
@@ -505,16 +470,6 @@
   "https://silesia-skills.cz/"
  ],
  [
-  412,
-  "TEAMBHA",
-  "https://teambha.cz/vanocni-trenink/"
- ],
- [
-  420,
-  "VHK Robe Vsetín",
-  "https://www.vhkvsetin.cz/development-program"
- ],
- [
   432,
   "Augsburger EV",
   "https://augsburger-ev.de/laufschule/information/"
@@ -560,11 +515,6 @@
   "http://www.esc-muenchen.de/eishockey/laufschule/"
  ],
  [
-  512,
-  "ESV Gebensbach",
-  "https://esv-gebensbach.de/schlittschuhkurs/"
- ],
- [
   520,
   "EV Duisburg",
   "https://junioren.evd-ev.de/laufschule/"
@@ -578,11 +528,6 @@
   540,
   "HC Landsberg",
   "https://www.hc-landsberg-nachwuchs.de/home/laufschule"
- ],
- [
-  551,
-  "JPHockey",
-  "https://www.jphockey.de/camps/weihnachtscamp-28-12-30-12-26"
  ],
  [
   559,
@@ -608,5 +553,20 @@
   601,
   "IIHA",
   "https://icehockey-academy.com/de/privatstunden"
+ ],
+ [
+  54,
+  "Hockey World",
+  "https://www.youth-hockey-tournaments.com/-t-austria-zell-see-hockey-tournament16"
+ ],
+ [
+  96,
+  "Traunsee Sharks Gmunden",
+  "https://traunsee-sharks.com/mitmachen/"
+ ],
+ [
+  437,
+  "Bietigheim Steelers",
+  "https://steelers.de/porschecamp/camps"
  ]
 ]
