@@ -165,6 +165,15 @@ details ul{padding-left:16px;overflow-wrap:anywhere}
 .hrow{display:flex;gap:8px;align-items:flex-start}.hrow .ctitle{flex:1}
 button.bell{flex:none;font:inherit;font-size:13px;font-weight:600;line-height:1;display:inline-flex;align-items:center;gap:4px;padding:6px 9px;min-height:32px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;white-space:nowrap}
 button.bell:hover{border-color:var(--blue);color:var(--blue)}
+button.mailbtn{flex:none;font:inherit;font-size:13px;font-weight:600;line-height:1;padding:6px 9px;min-height:32px;border-radius:999px;border:1.5px solid var(--line,#ccd);background:transparent;color:inherit;cursor:pointer}
+button.mailbtn:hover{border-color:var(--blue);color:var(--blue)}
+#mailDlg{max-width:min(92vw,420px);border:1px solid #ccd;border-radius:12px;padding:16px;font:inherit}
+#mailDlg label{display:block;margin:10px 0 4px;font-size:14px}
+#mailDlg input[type=email]{width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid #99a;border-radius:8px}
+#mailDlg .mhp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#mailDlg .mcons{display:flex;gap:8px;font-size:13px;line-height:1.4}
+#mailDlg .mrow{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}
+#mailMsg{font-size:13px;margin-top:8px}
 button.bell[aria-pressed=true]{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
 button.bell svg{width:15px;height:15px}
 .card.watched{border-color:var(--warn);box-shadow:inset 3px 0 0 var(--warn)}
@@ -290,21 +299,22 @@ h2::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:6px;
     <p><strong>Urheberrecht</strong><br>Die Zusammenstellung und Aufbereitung der Inhalte unterliegt dem deutschen Urheberrecht. Namen, Marken und Logos der genannten Vereine und Anbieter gehören den jeweiligen Rechteinhabern.</p>
     <h3 id="datenschutz">Datenschutzerklärung</h3>
     <p><strong>Verantwortlicher</strong><br>Christian Jäger, Buch 3, 88285 Bodnegg, Deutschland, E-Mail: <a href="mailto:eiskalender@proton.me">eiskalender@proton.me</a></p>
-    <p><strong>Kurz gesagt</strong><br>Der Hockeykalender kommt ohne Anmeldung, ohne Cookies und ohne Werbung aus. Für eine anonyme Besucherstatistik wird der Dienst Umami eingesetzt (siehe unten). Weitere Dienste Dritter (z.&nbsp;B. Schriften, Karten oder Videos) sind nicht eingebunden. Der Betreiber speichert keine Daten, mit denen sich Besucher identifizieren lassen.</p>
+    <p><strong>Kurz gesagt</strong><br>Der Hockeykalender kommt ohne Konto, ohne Cookies und ohne Werbung aus. Nur wenn du die freiwillige E-Mail-Benachrichtigung nutzt, wird deine E-Mail-Adresse gespeichert (siehe unten). Für eine anonyme Besucherstatistik wird der Dienst Umami eingesetzt (siehe unten). Weitere Dienste Dritter (z.&nbsp;B. Schriften, Karten oder Videos) sind nicht eingebunden. Der Betreiber speichert keine Daten, mit denen sich Besucher identifizieren lassen.</p>
     <p><strong>Bereitstellung der Seite (Hosting)</strong><br>Diese Seite wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc. (USA). Beim Aufruf verarbeitet GitHub technisch notwendige Zugriffsdaten, insbesondere die IP-Adresse, Datum und Uhrzeit des Abrufs sowie Angaben zu Browser und Gerät. Die IP-Adresse wird laut GitHub aus Sicherheitsgründen gespeichert. Der Betreiber dieses Kalenders hat auf diese Daten keinen Zugriff. Eine Verarbeitung außerhalb der EU, insbesondere in den USA, ist möglich. Rechtsgrundlage ist das berechtigte Interesse an einer sicheren und zuverlässigen Bereitstellung des Angebots (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO). Einzelheiten stehen in der Datenschutzerklärung von GitHub: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement</a>.</p>
     <p><strong>Besucherstatistik (Umami)</strong><br>Um zu erfahren, wie viele Besucher den Kalender nutzen und welche Links zu Anbietern angeklickt werden, nutzt diese Seite Umami Cloud, einen Dienst der Umami Software, Inc. (USA). Umami setzt keine Cookies und speichert nichts auf deinem Gerät. Erfasst werden die aufgerufene Seite, die Herkunftsseite, Browser, Betriebssystem, Gerätetyp und Land sowie Klicks auf Links zu Anbietern (nur die Adresse der Anbieterseite). Die IP-Adresse wird nicht gespeichert, sondern nur in anonymisierter Form verarbeitet, sodass kein Rückschluss auf einzelne Personen möglich ist. Die Daten werden in der EU gespeichert; ein Zugriff von Dienstleistern außerhalb der EU ist nicht ausgeschlossen. Sendet dein Browser das Signal „Do Not Track“, wirst du nicht gezählt. Die Statistikdaten werden nach 6 Monaten gelöscht. Rechtsgrundlage ist das berechtigte Interesse an einer datensparsamen Reichweitenmessung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO).</p>
     <p><strong>Speicherung auf deinem Gerät</strong><br>Wenn du Termine mit der Glocke „Beobachten“ markierst, wird diese Merkliste nur im lokalen Speicher deines Browsers abgelegt. Sie wird nicht an den Betreiber oder Dritte übertragen. Du kannst sie jederzeit entfernen, indem du die Markierungen aufhebst oder die Website-Daten in deinem Browser löschst.</p>
+    <p><strong>E-Mail-Benachrichtigung (freiwillig)</strong><br>Wenn du bei einem Termin „E-Mail“ wählst, speichern wir deine E-Mail-Adresse, die Nummer und den Titel des Termins sowie den Zeitpunkt der Anmeldung und der Bestätigung. Wir nutzen sie nur, um dir eine Bestätigungsmail und Mails zu Änderungen an genau diesem Termin zu schicken (zum Beispiel freie Plätze, Preis oder Datum). Ohne Bestätigung über den Link in der Mail passiert nichts; unbestätigte Anmeldungen werden nach 48 Stunden gelöscht. Jede Mail enthält einen Link zum Abmelden, damit wird deine Adresse sofort gelöscht. Spätestens nach dem Ende des Termins wird sie ebenfalls gelöscht. Zum Schutz vor Missbrauch werden kurzzeitig (24 Stunden) nur unkenntlich gemachte Prüfwerte von IP-Adresse und E-Mail-Adresse gespeichert. Die Daten liegen auf einem Server von ALL-INKL.COM (Neue Medien Münnich, Deutschland). Für den Versand der Mails nutzen wir Brevo (Sendinblue SAS, Frankreich) als Auftragsverarbeiter. Rechtsgrundlage ist deine Einwilligung (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO), die du jederzeit mit Wirkung für die Zukunft widerrufen kannst, per Abmelde-Link oder per E-Mail an die oben genannte Adresse.</p>
     <p><strong>Umkreissuche und Standort</strong><br>Für die Umkreissuche kannst du einen Ort eingeben oder „Mein Standort“ antippen. Deinen Standort fragt der Browser nur nach deiner ausdrücklichen Freigabe ab. Er wird nur auf deinem Gerät verwendet, um Entfernungen (Luftlinie) zu berechnen, und nicht an den Betreiber oder Dritte übertragen. Der gewählte Ort bzw. der auf etwa einen Kilometer gerundete Standort wird im lokalen Speicher deines Browsers abgelegt, damit die Auswahl beim nächsten Besuch erhalten bleibt. „Filter zurücksetzen“ oder das Löschen der Website-Daten in deinem Browser entfernt ihn. Die Ortsdaten der Veranstaltungsorte liegen auf dieser Website selbst; es wird kein Kartendienst geladen.</p>
     <p><strong>Route (Google Maps)</strong><br>Der Knopf „Route“ ist ein normaler Link zu Google Maps (Google Ireland Limited / Google LLC, USA). Google Maps wird nicht in die Seite eingebunden. Erst wenn du den Knopf antippst, öffnet sich Google Maps und erhält die Zieladresse sowie die üblichen Zugriffsdaten (z.&nbsp;B. IP-Adresse). Dafür gelten die Datenschutzbestimmungen von Google.</p>
         <p><strong>Links zu anderen Websites</strong><br>Der Kalender verlinkt auf die Seiten der Veranstalter. Erst wenn du einen solchen Link anklickst, werden Daten an den jeweiligen Anbieter übertragen. Für die Datenverarbeitung dort ist der jeweilige Anbieter verantwortlich.</p>
     <p><strong>Kontakt per E-Mail</strong><br>Wenn du eine E-Mail schreibst, werden deine Angaben (E-Mail-Adresse, Name und Inhalt der Nachricht) nur zur Bearbeitung deines Anliegens verwendet und anschließend gelöscht, sofern keine gesetzlichen Aufbewahrungspflichten bestehen. Das Postfach wird bei Proton Mail (Proton AG, Schweiz) geführt. Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO.</p>
     <p><strong>Deine Rechte</strong><br>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch gegen die Verarbeitung (Art.&nbsp;15 bis 21 DSGVO). Dazu genügt eine E-Mail an die oben genannte Adresse. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Zuständig für den Betreiber ist der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg.</p>
-    <p><strong>Stand</strong><br>November 2026</p>
+    <p><strong>Stand</strong><br>Dezember 2026</p>
   </details>
 </div></footer>
 
-<script src="orte.js?v=202612031527"></script>
-<script src="daten.js?v=202612031527"></script>
+<script src="orte.js?v=202612032216"></script>
+<script src="daten.js?v=202612032216"></script>
 <script>
 const LANDNAME={DE:"Deutschland",AT:"Österreich",CH:"Schweiz",CZ:"Tschechien"};
 const AK=[["U9",2018,2019],["U11",2016,2017],["U13",2014,2015],["U15",2012,2013],["U17",2010,2011],["U20",2007,2009]];
@@ -332,10 +342,12 @@ function val(x){return (x==null||x===""||x===NA)?'<dd class="na">nicht angegeben
 /* Beobachten: Schlüssel je Eintrag (id, sonst aus Land, Anbieter und Titel) */
 function wkey(e){if(e.id)return String(e.id);return ("x-"+fold(e.land+"-"+e.anbieter+"-"+e.titel).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")).slice(0,120);}
 var WATCH={},WATCH_ON=false,WBUSY={},WSTORE="hk-watch";
+var HK_API="https://api.hockeykalender.de/api.php";
+var MAIL_ON=!!HK_API&&/[?&]mailtest=1(&|$)/.test(location.search);
 const SOON_RE=/coming soon|noch nicht (offen|geöffnet|freigeschaltet|buchbar|veröffentlicht)|anmeldung (folgt|ab |öffnet)|buchung evtl\. noch nicht offen|demnächst buchbar/i;
 function soon(e){if(e.anmeldung)return e.anmeldung==="demnaechst";return SOON_RE.test([e.plaetze,e.schluss,e.notiz].join(" "));}
 const BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
-function bell(e){if(!WATCH_ON)return "";var k=wkey(e),on=!!WATCH[k];return '<button type="button" class="bell" data-watch="'+esc(k)+'" aria-pressed="'+on+'" title="'+(on?"Beobachtung beenden":"Bei Änderungen benachrichtigen")+'">'+BELL+(on?"Beobachtet":"Beobachten")+"</button>";}
+function bell(e){if(!WATCH_ON)return "";var k=wkey(e),on=!!WATCH[k];return '<button type="button" class="bell" data-watch="'+esc(k)+'" aria-pressed="'+on+'" title="'+(on?"Beobachtung beenden":"Bei Änderungen benachrichtigen")+'">'+BELL+(on?"Beobachtet":"Beobachten")+"</button>"+mailBtn(k);}
 function wcls(e){return WATCH_ON&&WATCH[wkey(e)]?" watched":"";}
 /* Kalender-Export: ganztägiger Termin; Kurse über mehr als 14 Tage nur als Beginn-Termin */
 function addDay(iso,n){var d=new Date(iso+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);}
@@ -612,8 +624,34 @@ function initWatch(){
     WATCH=wLoad();WATCH_ON=true;document.querySelector(".filters").classList.add("watchon");wCount();
     document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-watch]");if(b)toggleWatch(b.dataset.watch);});
     window.addEventListener("storage",function(ev){if(ev.key===WSTORE){WATCH=wLoad();wCount();draw();}});
-    render();
+    mailInit();render();
   }catch(_){}
+}
+
+/* E-Mail-Benachrichtigung (Entwurf): nur aktiv, wenn HK_API gesetzt ist UND die Adresse ?mailtest=1 enthält.
+   Sendet erst nach Klick auf "Anmelden" E-Mail-Adresse und Termin-Nummer an HK_API (All-Inkl, Deutschland). */
+function mailBtn(k){return MAIL_ON?' <button type="button" class="mailbtn" data-mail="'+esc(k)+'" title="Per E-Mail bei Änderungen informieren">✉ E-Mail</button>':"";}
+function mailInit(){
+  if(!MAIL_ON)return;
+  var d=document.createElement("dialog");d.id="mailDlg";
+  d.innerHTML='<form method="dialog" id="mailForm" autocomplete="on"><strong id="mailTitel">E-Mail bei Änderungen</strong>'
+   +'<label for="mailAdr">Deine E-Mail-Adresse</label><input id="mailAdr" type="email" required maxlength="254" autocomplete="email">'
+   +'<input class="mhp" id="mailHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">'
+   +'<label class="mcons"><input id="mailOk" type="checkbox" required><span>Ich möchte per E-Mail über Änderungen an diesem Termin informiert werden. Meine Adresse wird nur dafür gespeichert und kann jederzeit über den Link in jeder Mail gelöscht werden.</span></label>'
+   +'<div id="mailMsg" role="status"></div><div class="mrow"><button type="button" id="mailCancel">Schließen</button><button type="submit" id="mailGo">Anmelden</button></div></form>';
+  document.body.appendChild(d);
+  var cur="";
+  document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-mail]");if(!b)return;
+    cur=b.dataset.mail;var e=wFind(cur);$("mailTitel").textContent="E-Mail bei Änderungen: "+(e&&e.titel?e.titel:"");$("mailMsg").textContent="";
+    if(d.showModal)d.showModal();else d.setAttribute("open","");});
+  $("mailCancel").addEventListener("click",function(){if(d.close)d.close();else d.removeAttribute("open");});
+  $("mailForm").addEventListener("submit",function(ev){ev.preventDefault();
+    var go=$("mailGo"),m=$("mailMsg");go.disabled=true;m.textContent="Einen Moment …";
+    fetch(HK_API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:$("mailAdr").value,termin_id:cur,zustimmung:$("mailOk").checked,website:$("mailHp").value})})
+    .then(function(r){return r.json().catch(function(){return {};});})
+    .then(function(j){m.textContent=j&&j.ok?"Fast geschafft: Bitte bestätige die Anmeldung über den Link in der Mail, die wir dir geschickt haben.":((j&&j.fehler)||"Das hat nicht geklappt, bitte später erneut versuchen.");})
+    .catch(function(){m.textContent="Keine Verbindung, bitte später erneut versuchen.";})
+    .then(function(){go.disabled=false;});});
 }
 function toggleWatch(k){
   if(WBUSY[k])return;WBUSY[k]=1;$("watchMsg").textContent="";
@@ -649,5 +687,5 @@ window.addEventListener("load",function(){var m=location.hash.match(/^#t-(.+)$/)
   if(!document.getElementById(id)){$("reset").click();n=0;grow();}
   var el=document.getElementById(id);if(el){el.scrollIntoView({block:"center"});}});
 </script>
-<script src="i18n.js?v=202612031527"></script>
+<script src="i18n.js?v=202612032216"></script>
 </body></html>
