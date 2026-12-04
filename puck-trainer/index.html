@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d1720">
+</head>
+<body>
+<!--APP-->
+<title>Puck Trainer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful training game for kids and teens, shown big on a TV via AirPlay
+   IDEA a rink-side arcade cabinet: ice, boards, tape-yellow, goal-light red
+   PICTURE the live game (rink, puck, goalie) filling the TV; menu cards drawn like rink tiles
+   COLOUR night-rink navy ground, ice white, tape yellow, puck green, goal red, gold coins
+   TYPE Fredoka for everything (rounded, kid friendly), system sans fallback
+   LAYOUT menu: profile bar + grid of mode cards; setup: camera left/panel right; play: full screen */
+:root{color-scheme:dark;--bg:#0d1720;--panel:#15232f;--line:#2a3c4b;--ink:#eef4f7;--mute:#9fb2bf;--tape:#ffd23f;--puck:#2bd96b;--goal:#ff4d4d;--ice:#f4f8fa;--blue:#3b82f6;--f:"Fredoka",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--f);overflow-x:clip;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;font-weight:600;color:var(--ink);background:#1e3142;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:6px 12px;cursor:pointer}
+button:active{transform:translateY(1px)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--puck);color:#06210f;border-color:var(--puck)}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.screen{min-height:100%}
+/* ---------- menu ---------- */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:10px}
+h1{font-size:34px;line-height:1.05;margin:0;font-weight:700}
+h1 span{color:var(--tape)}
+.status,.setupBtn{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip{font-size:14px;padding:4px 10px;border-radius:99px;background:var(--panel);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.chip.ok{color:#06210f;background:var(--puck);border-color:var(--puck)}
+.profiles{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-bottom:14px}
+.prof{display:flex;align-items:center;gap:8px;border-radius:99px;padding:4px 14px 4px 4px}
+.prof i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#0d1720}
+.prof[aria-pressed=true] i{box-shadow:0 0 0 2px var(--bg)}
+.newp{display:flex;gap:6px;flex-wrap:wrap}
+.newp input{font:inherit;font-size:16px;background:#0b141b;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 10px;width:150px}
+h2.sec{font-size:20px;margin:6px 0 10px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;padding-bottom:18px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .art{height:110px;position:relative}
+.card .art svg{position:absolute;inset:0;width:100%;height:100%}
+.card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:21px;line-height:1.1}
+.card .skill{color:var(--mute);font-size:14px;margin:0}
+.card .best{font-size:14px;color:var(--tape)}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opts button{min-height:36px;padding:3px 10px;font-size:14px;border-radius:10px}
+.card .play{margin-top:auto}
+.badge3d{position:absolute;top:10px;right:10px;background:var(--goal);color:#fff;font-weight:700;border-radius:8px;padding:2px 8px;font-size:14px}
+/* ---------- setup ---------- */
+.app{display:grid;gap:12px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.stage{position:relative;background:#000;border-radius:14px;overflow:hidden;height:min(62svh,calc(100vw * .8));touch-action:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.hint{position:absolute;left:10px;top:10px;right:10px;font-size:14px;color:#fff;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:8px;pointer-events:none}
+.panel{display:grid;gap:12px;align-content:start}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.box h2{font-size:16px;margin:0 0 8px;font-weight:700}
+.box p{margin:0 0 8px;color:var(--mute);font-size:14px}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px;border:1px solid rgba(255,255,255,.4)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.row label{font-size:14px;color:var(--mute)}
+input[type=range]{flex:1;accent-color:var(--puck);min-width:120px}
+.field{position:relative;width:100%;aspect-ratio:3/2}
+.field canvas{position:absolute;inset:0;width:100%;height:100%}
+.msg{color:var(--goal);font-size:14px;margin-top:6px}
+/* ---------- play ---------- */
+#play{position:fixed;inset:0;background:#0d1720;z-index:5;touch-action:none}
+#play canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px));pointer-events:none}
+.hud div{background:rgba(13,23,32,.72);border-radius:14px;padding:4px 14px;font-weight:700;font-size:clamp(20px,4.2vw,40px);line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hud div:empty{visibility:hidden}
+.hud .c{color:var(--tape)}
+.ctl{position:absolute;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px}
+.ctl button{background:rgba(13,23,32,.75)}
+.banner{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;text-align:center}
+.banner div{background:rgba(13,23,32,.8);border-radius:22px;padding:16px 28px;max-width:86%}
+.banner b{display:block;font-size:clamp(40px,10vw,110px);line-height:1;font-weight:700}
+.banner span{display:block;font-size:clamp(16px,2.6vw,26px);color:#cfe0ea;margin-top:8px}
+.flash{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-weight:700;font-size:clamp(44px,11vw,140px);pointer-events:none;text-shadow:0 4px 0 #0d1720,0 0 24px rgba(0,0,0,.5);animation:pop .9s ease-out forwards;white-space:nowrap}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}20%{transform:translate(-50%,-50%) scale(1.15);opacity:1}70%{opacity:1}100%{transform:translate(-50%,-70%) scale(1);opacity:0}}
+.result{position:absolute;inset:0;display:grid;place-items:center;background:rgba(13,23,32,.6)}
+.result .rc{background:var(--panel);border:2px solid var(--tape);border-radius:24px;padding:18px 26px;text-align:center;max-width:min(92vw,560px)}
+.result h2{margin:0;font-size:clamp(30px,6vw,52px);line-height:1.05}
+.stars{display:flex;justify-content:center;gap:8px;margin:8px 0}
+.stars svg{width:clamp(44px,8vw,80px);height:auto}
+.result .big{font-size:clamp(26px,5vw,44px);font-weight:700;color:var(--tape)}
+.result p{margin:4px 0;color:#cfe0ea;font-size:18px}
+.result .rec{display:inline-block;background:var(--goal);color:#fff;border-radius:10px;padding:2px 12px;font-weight:700;margin-top:6px}
+.result .row{justify-content:center;margin-top:14px}
+.result button{min-width:140px;font-size:18px}
+@media (orientation:landscape) and (min-width:640px){
+ #setup .app{grid-template-columns:minmax(0,1fr) 300px;height:calc(100svh - 70px - env(safe-area-inset-top,0px))}
+ #setup .stage{height:100%}
+ #setup .panel{overflow-y:auto;padding-bottom:8px}
+}
+@media (prefers-reduced-motion:reduce){.flash{animation:none}}
+</style>
+
+<!-- ================= MENU ================= -->
+<section class="screen gut" id="menu">
+ <div class="top">
+  <h1>Puck <span>Trainer</span></h1>
+  <div class="setupBtn"><span class="chip" id="mPuck">Kein Puck</span><button id="toSetup">Kamera &amp; Spielfläche</button></div>
+ </div>
+ <div class="profiles" id="profiles"></div>
+ <h2 class="sec">Technik-Drills</h2>
+ <div class="grid" id="gridDrill"></div>
+ <h2 class="sec">Spiele</h2>
+ <div class="grid" id="gridGame"></div>
+</section>
+
+<!-- ================= SETUP ================= -->
+<section class="screen gut" id="setup" hidden>
+ <div class="top">
+  <h1>Einrichten</h1>
+  <div class="status"><span class="chip" id="cPuck">Kein Puck</span><span class="chip" id="cFps">– fps</span><button class="go" id="toMenu">Fertig</button></div>
+ </div>
+ <main class="app">
+  <section class="stage" id="stage">
+   <canvas id="view"></canvas>
+   <div class="hint" id="hint">Ziehe die 4 gelben Punkte auf die Ecken deiner Spielfläche.</div>
+  </section>
+  <aside class="panel">
+   <div class="box">
+    <h2>1 · Bildquelle</h2>
+    <div class="seg" id="srcSeg">
+     <button data-src="camera">Kamera</button>
+     <button data-src="video">Video</button>
+     <button data-src="demo" aria-pressed="true">Demo</button>
+    </div>
+    <input type="file" id="file" accept="video/*" hidden>
+    <div class="msg" id="msg" hidden></div>
+   </div>
+   <div class="box">
+    <h2>2 · Spielfläche</h2>
+    <p>Die gelben Punkte frei verschieben. Die Linien dazwischen bilden das Spielfeld.</p>
+    <div class="row"><button id="resetQuad">Ecken zurücksetzen</button><button id="maskBtn" aria-pressed="false">Erkennung zeigen</button></div>
+   </div>
+   <div class="box">
+    <h2>3 · Puck</h2>
+    <div class="seg" id="colSeg">
+     <button data-col="green" aria-pressed="true"><span class="sw" style="background:#2bd96b"></span>Grün</button>
+     <button data-col="yellow"><span class="sw" style="background:#f2d21b"></span>Gelb</button>
+     <button data-col="black"><span class="sw" style="background:#111"></span>Schwarz</button>
+     <button data-col="learn"><span class="sw" id="learnSw" style="background:transparent"></span>Antippen</button>
+    </div>
+    <div class="row"><label for="sens">Empfindlichkeit</label><input type="range" id="sens" min="0" max="1" step="0.05" value="0.5"></div>
+   </div>
+   <div class="box">
+    <h2>4 · Richtung prüfen</h2>
+    <p>Schiebe den Puck nach rechts und nach vorne (Richtung Fernseher). Der Punkt muss genauso wandern, sonst hier umstellen.</p>
+    <div class="field"><canvas id="field"></canvas></div>
+    <div class="row"><button id="flipX">Links/Rechts tauschen</button><button id="flipY">Vorne/Hinten tauschen</button></div>
+   </div>
+  </aside>
+ </main>
+</section>
+
+<!-- ================= PLAY ================= -->
+<section id="play" hidden>
+ <canvas id="gl"></canvas>
+ <canvas id="pv"></canvas>
+ <div class="hud"><div id="hudL"></div><div id="hudC" class="c"></div><div id="hudR"></div></div>
+ <div class="ctl"><button id="muteBtn">Ton an</button><button id="quitBtn">Beenden</button></div>
+ <div class="banner" id="banner" hidden><div><b id="banB"></b><span id="banS"></span></div></div>
+ <div id="flashes"></div>
+ <div class="result" id="result" hidden><div class="rc">
+  <h2 id="rTitle">Super!</h2>
+  <div class="stars" id="rStars"></div>
+  <div class="big" id="rScore"></div>
+  <div id="rLines"></div>
+  <div id="rRec"></div>
+  <div class="row"><button class="go" id="rAgain">Nochmal</button><button id="rMenu">Menü</button></div>
+ </div></div>
+</section>
+
+<video id="vid" playsinline muted autoplay loop hidden></video>
+<script src="js/three.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/modes2d.js"></script>
+<script src="js/penalty3d.js"></script>
+<script src="js/boot.js"></script>
+<!--/APP-->
+</body>
+</html>
