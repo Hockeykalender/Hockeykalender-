@@ -17,7 +17,7 @@ h1 .tld{text-transform:none;color:#fff;font-size:.5em;font-style:italic;letter-s
 .meld0{position:absolute;top:0;left:0;z-index:2;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--red);padding:6px 12px 6px 14px;border-bottom-right-radius:8px;text-decoration:none}
 body header.top a.meld0{text-decoration:none}body header.top a.meld0:hover{text-decoration:underline}body header.top .wrap{padding-top:44px}
 
-</style><script defer src="https://cloud.umami.is/script.js" data-website-id="a472ce24-9988-485c-aa21-b61fb991bc30" data-domains="hockeykalender.de,www.hockeykalender.de,hockeykalender.github.io" data-do-not-track="true"></script><title>Hockeykalender</title><meta name="description" content="Alle Termine für den Eishockey-Nachwuchs in Deutschland, Österreich, der Schweiz und Tschechien: Camps, Tryouts, Trainings und Turniere."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Hockeykalender"><meta name="theme-color" content="#0b2447"><meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Hockeykalender"><meta property="og:title" content="Hockeykalender – Camps, Tryouts &amp; Trainings"><meta property="og:description" content="Alle Termine für den Eishockey-Nachwuchs in Deutschland, Österreich, der Schweiz und Tschechien: Camps, Tryouts, Trainings und Turniere."><meta property="og:url" content="https://hockeykalender.github.io/Hockeykalender-/"><meta property="og:image" content="https://hockeykalender.github.io/Hockeykalender-/vorschaubild.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hockeykalender – Camps, Tryouts, Trainings und Turniere für den Eishockey-Nachwuchs"><meta name="twitter:card" content="summary_large_image"></head><body>
+</style><script defer src="https://cloud.umami.is/script.js" data-website-id="a472ce24-9988-485c-aa21-b61fb991bc30" data-domains="hockeykalender.de,www.hockeykalender.de,hockeykalender.ch,www.hockeykalender.ch,hockeykalender.github.io" data-do-not-track="true"></script><title>Hockeykalender</title><meta name="description" content="Alle Termine für den Eishockey-Nachwuchs in Deutschland, Österreich, der Schweiz und Tschechien: Camps, Tryouts, Trainings und Turniere."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Hockeykalender"><meta name="theme-color" content="#0b2447"><meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="Hockeykalender"><meta property="og:title" content="Hockeykalender – Camps, Tryouts &amp; Trainings"><meta property="og:description" content="Alle Termine für den Eishockey-Nachwuchs in Deutschland, Österreich, der Schweiz und Tschechien: Camps, Tryouts, Trainings und Turniere."><meta property="og:url" content="https://hockeykalender.github.io/Hockeykalender-/"><meta property="og:image" content="https://hockeykalender.github.io/Hockeykalender-/vorschaubild.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Hockeykalender – Camps, Tryouts, Trainings und Turniere für den Eishockey-Nachwuchs"><meta name="twitter:card" content="summary_large_image"></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: Eisfläche als Grund, Kopf mit blauer Linie, Filterleiste, Termine nach Monat wie ein Spielplan */
@@ -315,8 +315,8 @@ h2::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:6px;
   </details>
 </div></footer>
 
-<script src="orte.js?v=202612090901"></script>
-<script src="daten.js?v=202612090901"></script>
+<script src="orte.js?v=202612100033"></script>
+<script src="daten.js?v=202612100033"></script>
 <script>
 const LANDNAME={DE:"Deutschland",AT:"Österreich",CH:"Schweiz",CZ:"Tschechien"};
 const AK=[["U9",2018,2019],["U11",2016,2017],["U13",2014,2015],["U15",2012,2013],["U17",2010,2011],["U20",2007,2009]];
@@ -345,6 +345,7 @@ function val(x){return (x==null||x===""||x===NA)?'<dd class="na">nicht angegeben
 function wkey(e){if(e.id)return String(e.id);return ("x-"+fold(e.land+"-"+e.anbieter+"-"+e.titel).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")).slice(0,120);}
 var WATCH={},WATCH_ON=false,WBUSY={},WSTORE="hk-watch";
 var HK_API="https://api.hockeykalender.de/api.php";
+(function(){try{var m=location.hostname.replace(/^www\./,"").match(/\.(ch|com)$/);if(m){var t=document.querySelector(".tld");if(t)t.textContent="."+m[1];}}catch(e){}})();
 var MAIL_ON=!!HK_API;function X(k){return window.HKT?window.HKT(k):k;}
 const SOON_RE=/coming soon|noch nicht (offen|geöffnet|freigeschaltet|buchbar|veröffentlicht)|anmeldung (folgt|ab |öffnet)|buchung evtl\. noch nicht offen|demnächst buchbar/i;
 function soon(e){if(e.anmeldung)return e.anmeldung==="demnaechst";return SOON_RE.test([e.plaetze,e.schluss,e.notiz].join(" "));}
@@ -689,5 +690,5 @@ window.addEventListener("load",function(){var m=location.hash.match(/^#t-(.+)$/)
   if(!document.getElementById(id)){$("reset").click();n=0;grow();}
   var el=document.getElementById(id);if(el){el.scrollIntoView({block:"center"});}});
 </script>
-<script src="i18n.js?v=202612090901"></script>
+<script src="i18n.js?v=202612100033"></script>
 </body></html>
