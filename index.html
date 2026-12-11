@@ -315,8 +315,8 @@ h2::before{content:"";position:absolute;left:0;top:.12em;bottom:.12em;width:6px;
   </details>
 </div></footer>
 
-<script src="orte.js?v=202612110908"></script>
-<script src="daten.js?v=202612110908"></script>
+<script src="orte.js?v=202612110925"></script>
+<script src="daten.js?v=202612110925"></script>
 <script>
 const LANDNAME={DE:"Deutschland",AT:"Österreich",CH:"Schweiz",CZ:"Tschechien"};
 const AK=[["U9",2018,2019],["U11",2016,2017],["U13",2014,2015],["U15",2012,2013],["U17",2010,2011],["U20",2007,2009]];
@@ -707,8 +707,8 @@ window.addEventListener("load",function(){var m=location.hash.match(/^#t-(.+)$/)
   }
   function text(p){
     var tage=Math.round((new Date(p.bis)-new Date(p.von))/864e5)+1,h=null,b=null;
-    p.tabellen.forEach(function(t){if(t.gruppe==="hraci"&&!h)h=t;else if(t.gruppe==="brankari"&&!b)b=t;});
-    if(!h&&!b&&p.tabellen.length===2){h=p.tabellen[0];b=p.tabellen[1];}
+    /* Reihenfolge auf der TCC-Seite: erst Feldspieler, dann Torhüter (die Überschriften werden vom Server nicht sicher erkannt) */
+    h=p.tabellen[0];b=p.tabellen[1]||null;
     if(!h)return null;
     var a=tab(h,"Feldspieler",p.von,tage),c=b?tab(b,"Torhüter",p.von,tage):null;
     if(!a)return null;
@@ -732,5 +732,5 @@ window.addEventListener("load",function(){var m=location.hash.match(/^#t-(.+)$/)
   }catch(_){}
 })();
 </script>
-<script src="i18n.js?v=202612110908"></script>
+<script src="i18n.js?v=202612110925"></script>
 </body></html>
