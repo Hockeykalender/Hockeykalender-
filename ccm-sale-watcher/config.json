@@ -1,0 +1,18 @@
+{
+  "url": "https://ccmhockey.com/de-de/ausverkauf",
+  "ntfy_server": "https://ntfy.sh",
+  "ntfy_topic": "ccm-sale-c78e3pkn9cisa1",
+  "ausschluss_woerter": [
+    "torwart",
+    "goalie",
+    "fanghand",
+    "blocker",
+    "eflex",
+    "e-flex",
+    "axis",
+    "ytflex"
+  ],
+  "ausschluss_pfade": [
+    "/torwart"
+  ]
+}
